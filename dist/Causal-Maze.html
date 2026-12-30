@@ -1,0 +1,547 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>因果迷宫</title><style>:root{color-scheme:dark;--bg:#142522;--panel:#203935;--panel-top:#28443e;--border:#3b5850;--ink:#f1f1e5;--muted:#a9bcb1;--accent:#ddb96f;--teal:#9bded0;--well:#182c29;--key:#dfdfc9;--key-line:#a8b4a1;--key-depth:#839b89;--dark:#203e36;--radius:14px;font-synthesis:none}
+*{box-sizing:border-box}html{min-height:100%;overflow-x:hidden}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 45% 0%,#315047 0%,#1b312d 40%,#122320 100%);color:var(--ink);font:15px/1.35 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#d8e9da09 0.7px,transparent 0.7px);background-size:18px 18px;mask-image:linear-gradient(#0009,transparent 80%)}[hidden]{display:none!important}h1,h2,h3,p{margin:0}button{font:inherit;font-weight:700;color:inherit;cursor:pointer;touch-action:manipulation;border:1px solid var(--border);border-radius:9px;background:#29463e;min-width:44px;min-height:44px;-webkit-tap-highlight-color:transparent;transition:background .12s,color .12s,transform .12s,box-shadow .12s}button:hover{background:#36594e}button:active{transform:translateY(1px)}button:disabled{opacity:.4;cursor:default;transform:none}button:focus-visible,canvas:focus-visible{outline:3px solid #e6c67d;outline-offset:3px}
+#app{max-width:1460px;margin:auto;padding:clamp(8px,1.8vw,26px);min-height:100dvh;position:relative;display:flex;flex-direction:column;gap:14px}.mast{display:flex;align-items:center;gap:16px;justify-content:space-between;flex:none}.brand{flex:none;display:flex;align-items:center;gap:9px}.brand h1{font-size:clamp(22px,2.2vw,31px);font-weight:850;line-height:1.05;letter-spacing:-.035em}.brand-mark{position:relative;width:35px;height:35px;border:1px solid #5c7d69;border-radius:10px;background:#172c29;display:block;box-shadow:inset 0 1px 2px #0c1917}.brand-mark i{position:absolute;left:6px;top:6px;width:9px;height:9px;border:2px solid #e6c382;border-radius:50%}.brand-mark i+i{left:21px;top:21px;border:2px dashed #8bd8c9}.brand-mark b{position:absolute;left:12px;top:13px;width:15px;height:14px;border-left:2px dashed #dabc78;border-bottom:2px dashed #dabc78;border-radius:2px}.header-tools{flex:none;display:flex;gap:6px}.header-tools button{padding:7px 12px;color:#d8e4d7;font-size:13px;background:#233d36}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;flex:1;max-width:650px;background:#152b26;border:1px solid #46665a;border-radius:10px;padding:3px}nav button{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;background:transparent;color:#acbdb2;font-size:13px;padding:5px 12px;white-space:nowrap}nav button b{font:800 13px/1 monospace;color:#94ae9d;display:grid;place-items:center;width:23px;height:23px;border-radius:6px;background:#29443b;flex:none}nav button.active{background:#3d6052;border-color:#748b72;color:#f2eddc;box-shadow:0 2px 4px #0003,inset 0 1px 0 #ffffff12}nav button.active b{background:#e0c485;color:#263c31}nav button.completed b{background:#86ad91;color:#18352c}
+.layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-content:start;align-items:stretch;min-width:0}.panel{min-width:0;background:linear-gradient(155deg,#29443d,#1d3731);border:1px solid #4e6a5c;border-radius:var(--radius);box-shadow:0 7px 22px #050f0c55,inset 0 1px 0 #d6ecd511;padding:12px}.board-panel,.target-panel{display:grid;grid-template-rows:auto 1fr auto;gap:7px;align-content:start}.board-panel{grid-column:1}.target-panel{grid-column:2;border-color:#8e7951;background:linear-gradient(155deg,#3a4431,#2e392f)}.paneltop{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;min-height:44px}.paneltop h2{font-size:clamp(21px,2.1vw,30px);font-weight:850;line-height:1.05;letter-spacing:-.035em}.paneltop p{color:#b0c5b5;font-size:12px;line-height:1.25;margin-top:4px}.counter{display:flex;gap:5px;align-items:baseline;white-space:nowrap;color:#aabfb3;font-size:11px}.counter strong{font:800 30px/1 monospace;color:#f1e7c3}.stage,.target-layout{position:relative;background:var(--well);border:1px solid #557365;border-radius:11px;overflow:hidden;padding:3px 5px 6px;box-shadow:inset 0 4px 8px #07161290;display:flex;flex-direction:column;justify-content:center;min-height:0}.stage-label,.target-stage-label{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:5px 6px 3px;color:#a7c1ad;font-size:12px;font-weight:700}.stage-label span:last-child,.target-stage-label span:last-child{color:#e4cb93;font-weight:800}.stage canvas,.target-layout canvas{display:block;width:100%;height:auto;max-height:calc(100dvh - 330px);object-fit:contain;min-height:70px;touch-action:none}.target-layout{border-color:#94835b;background:#182c29;min-height:0}.target-card{display:contents}.target-header{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;min-height:44px;background:transparent;border:0;border-radius:8px;padding:0 2px;color:#ead7a9}.target-header:hover{background:#e3c77715}.target-header strong{font-size:clamp(21px,2.1vw,30px);letter-spacing:-.035em;font-weight:850}.target-progress{display:flex;align-items:center;gap:7px;font-size:12px;color:#dfcda3}.target-progress #goal-count{color:#e3cb8e;font:800 13px/1 monospace}.target-progress b{font:800 24px/1 system-ui;color:#d8bd7b}.target-panel #goal-overview{font-size:12px;color:#d0c6a7;line-height:1.3;min-height:16px;padding:0 3px}.board-panel #notice{color:#dec17f}
+.legend-wrap{grid-column:1/-1;background:#152b26;border:1px solid #3d5f51;border-radius:10px;padding:5px 10px}.legend{display:flex;justify-content:center;align-items:center;gap:6px 20px;flex-wrap:wrap;color:#c4d7c7;font-size:12px;font-weight:650}.legend span{display:flex;gap:4px;align-items:center;white-space:nowrap}.legend .icon{width:26px;height:26px;flex:none}
+.command-panel{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:24px;padding:9px 13px;background:linear-gradient(155deg,#263f38,#203831);min-height:0}.controls{display:flex;align-items:center;justify-content:center;gap:20px}.dpad{display:grid;grid-template-columns:repeat(3,57px);grid-template-rows:repeat(3,48px);gap:5px}.dpad button{background:linear-gradient(160deg,#eeefdc,#c8d3b9);border:1px solid #c0cfb3;color:#284138;border-radius:11px;box-shadow:0 4px 0 #78927e,0 5px 8px #04130f66,inset 0 2px 0 #ffffff70;display:grid;place-content:center;justify-items:center;font:850 24px/1 system-ui}.dpad button:nth-child(1){grid-area:1/2}.dpad button:nth-child(2){grid-area:2/1}.dpad button:nth-child(3){grid-area:2/2;background:linear-gradient(165deg,#f1d58f,#d6af63);border-color:#e4c480;box-shadow:0 4px 0 #a67f3f,0 5px 8px #04130f66,inset 0 2px 0 #ffffff70;color:#614a28}.dpad button:nth-child(4){grid-area:2/3}.dpad button:nth-child(5){grid-area:3/2}.dpad button:active{transform:translateY(3px);box-shadow:0 1px 0 #78927e,0 2px 4px #04130f66}.dpad small{font:700 10px/1.1 system-ui;margin-top:2px}.move-icon,.wait-icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.actions{display:grid;gap:8px;min-width:122px}.actions button{padding:7px 12px;background:linear-gradient(165deg,#426356,#29463c);border-color:#60836e;font-size:14px;color:#f2eee0;box-shadow:0 2px 0 #193b30}.bottom-tools{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;align-self:stretch;min-width:110px;padding-left:14px;border-left:1px solid #567364}.bottom-tools p{color:#e5cd91;font-size:12px;line-height:1.25;min-height:16px}.bottom-tools button{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:6px 10px;border-color:#59776a;background:#243f36;font-size:12px;color:#d1e0cf}.bottom-tools button b{font:800 21px/1 system-ui}
+.result{position:absolute;inset:32px 5px 5px;background:#213d34f2;border:1px solid #c7b878;padding:8px;display:grid;align-content:center;justify-items:center;gap:5px;text-align:center;border-radius:9px;z-index:3;animation:arrive .18s ease-out}.result h2{font-size:24px;color:#edd9a1;line-height:1.1}.result p{font-size:12px;color:#cadbc5;line-height:1.3}.result button{padding:5px 10px;margin:2px;min-height:44px;font-size:12px}.result button:last-child{background:#dfc481;color:#253e32;border-color:#edcf8f}@keyframes arrive{from{opacity:0;transform:scale(.99)}to{opacity:1;transform:scale(1)}}
+.sheet{position:fixed;z-index:21;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;padding:16px;background:linear-gradient(155deg,#314d43,#203a32);border:1px solid #a4976d;border-radius:16px;box-shadow:0 18px 80px #06120eac}.sheet-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.sheet h2{font-size:22px;color:#f3e4b7}.sheet h3{font-size:14px;color:#e6d5a6;margin:8px 0 5px}.sheet p{color:#bdcfc0;font-size:13px;line-height:1.4}.sheet-close{padding:6px 14px;flex:none;background:#3d5f50;border-color:#719074;color:#f0ecdb}.mini-stage{background:var(--well);border:1px solid #8b805b;margin:7px 0;border-radius:10px;padding:4px}.mini-stage canvas{display:block;width:100%;max-height:35dvh;object-fit:contain}.checks{display:grid;gap:4px}.check{display:flex;align-items:center;gap:7px;padding:6px 8px;color:#bdcfc0;background:#253f37;border:1px solid #416254;border-radius:7px;font-size:12px;line-height:1.25}.check i{border:1px solid #91a999;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;flex:none;font-style:normal;font-size:10px}.check.ok{background:#385a43;color:#dcf0ce;border-color:#638263}.check.ok i{background:#8bb27f;color:#1d402d;border:0}.commands{display:flex;flex-wrap:wrap;gap:5px}.cmd{display:grid;justify-items:center;gap:3px;min-width:45px;padding:5px 8px;background:#243c34;color:#cadac9;border-radius:7px;border:1px solid #496957}.cmd small{font-size:10px;color:#a6b9a8}.cmd b{font-size:15px}.cmd.read{background:#4b6e5e;border-color:#91b2a1;color:#f1ead5}.help-content{display:grid;gap:10px}.help-content article{padding:4px 0 9px;border-bottom:1px solid #567363}.help-content h3{margin:0 0 3px}.help-content p{font-size:13px}#sheet-shade{position:fixed;inset:0;background:#0b1b17aa;z-index:20}
+@media(max-width:800px) and (orientation:portrait){#app{padding:7px;gap:6px}.mast{display:grid;grid-template-columns:1fr auto;gap:5px}.brand h1{font-size:22px}.brand-mark{width:33px;height:33px}.header-tools button{font-size:12px;padding:5px 9px}.mast nav{grid-area:2/1/3/3;max-width:none;gap:3px;padding:2px}.mast nav button{font-size:12px;padding:3px 4px;gap:5px}.mast nav button b{width:20px;height:20px}.layout{grid-template-columns:1fr;gap:5px}.board-panel,.target-panel,.legend-wrap,.command-panel{grid-column:1}.panel{padding:6px 8px;border-radius:11px}.board-panel,.target-panel{grid-template-rows:auto 1fr auto;gap:3px}.paneltop{min-height:0;align-items:center}.paneltop h2,.target-header strong{font-size:18px}.paneltop p{font-size:10px;margin-top:1px;line-height:1.2}.counter strong{font-size:23px}.counter{font-size:10px}.stage,.target-layout{padding:1px 3px 3px;border-radius:8px}.stage-label,.target-stage-label{font-size:10px;padding:2px 4px}.stage canvas,.target-layout canvas{max-height:min(18dvh,140px);min-height:70px}.target-header{min-height:44px;padding:0 2px}.target-progress{gap:5px;font-size:10px}.target-progress #goal-count{font-size:11px}.target-progress b{font-size:19px}.target-panel #goal-overview{font-size:10px;min-height:12px;padding:0 2px;line-height:1.2}.legend-wrap{padding:3px 6px}.legend{gap:2px 5px;justify-content:flex-start;font-size:10px;line-height:1.15}.legend .icon{width:20px;height:20px}.command-panel{gap:8px;padding:6px;display:grid;grid-template-columns:1fr auto;align-items:center}.controls{gap:10px;flex-wrap:nowrap}.dpad{grid-template-columns:repeat(3,45px);grid-template-rows:repeat(3,44px);gap:3px}.dpad button{border-radius:9px}.move-icon,.wait-icon{width:21px;height:21px}.dpad small{font-size:9px}.actions{min-width:80px;gap:6px}.actions button{font-size:12px;padding:5px 7px}.bottom-tools{padding-left:6px;gap:4px;min-width:0;align-items:center}.bottom-tools p{font-size:10px;max-width:90px;text-align:center;min-height:0}.bottom-tools button{min-width:44px;min-height:44px;gap:3px;max-width:82px;font-size:10px;padding:4px 6px;text-align:left}.bottom-tools button b{font-size:16px}.sheet{top:auto;bottom:8px;transform:translateX(-50%);max-height:calc(100dvh - 16px);padding:11px}.sheet h2{font-size:19px}.result{inset:25px 3px 3px}.result h2{font-size:19px}}
+@media(max-width:420px) and (orientation:portrait){#app{padding:5px;gap:4px}.mast{gap:4px}.layout{gap:4px}.panel{padding:5px 7px}.stage canvas,.target-layout canvas{max-height:min(17.2dvh,128px)}.legend{gap:2px 4px;font-size:9.5px}.legend .icon{width:18px;height:18px}.command-panel{gap:5px}.controls{gap:6px}.actions{min-width:72px}.actions button{font-size:11px;padding:4px 5px}.bottom-tools{padding-left:4px}.bottom-tools button{max-width:70px;font-size:9px}.bottom-tools p{font-size:9px;max-width:70px}}
+@media(orientation:landscape) and (max-height:820px){#app{gap:9px;padding:12px}.layout{gap:8px 10px}.panel{padding:10px}.stage canvas,.target-layout canvas{max-height:calc(100dvh - 305px)}.command-panel{padding:7px 10px;gap:18px}.dpad{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,45px)}}
+@media(orientation:landscape) and (max-height:510px){#app{padding:4px 6px;gap:4px}.mast{gap:5px}.brand-mark{display:none}.brand h1{font-size:18px}.header-tools{gap:3px}.header-tools button{font-size:10px;padding:3px 6px}.mast nav{gap:2px;padding:2px}.mast nav button{font-size:11px;padding:3px 5px;gap:3px}.mast nav button b{width:19px;height:19px}.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(192px,.75fr);grid-template-rows:auto auto;gap:5px;align-items:start;align-content:start}.board-panel{grid-column:1}.target-panel{grid-column:2}.legend-wrap{grid-column:1/3;grid-row:2}.command-panel{grid-column:3;grid-row:1/3;display:grid;gap:7px;align-content:start;padding:6px}.panel{padding:6px;border-radius:10px}.paneltop h2,.target-header strong{font-size:15px}.paneltop p{font-size:9px;line-height:1.15;margin-top:1px}.counter strong{font-size:20px}.counter{font-size:9px}.stage,.target-layout{padding:1px 3px 3px}.stage-label,.target-stage-label{font-size:9px;padding:2px 3px}.stage canvas,.target-layout canvas{max-height:calc(100dvh - 164px);min-height:55px}.target-header{min-height:44px}.target-progress{font-size:10px;gap:3px}.target-progress #goal-count{font-size:10px}.target-progress b{font-size:15px}.target-panel #goal-overview{font-size:9px;line-height:1.2}.legend-wrap{padding:3px 5px}.legend{font-size:9.5px;gap:3px 7px;justify-content:flex-start}.legend .icon{width:19px;height:19px}.controls{display:grid;gap:6px;justify-items:center}.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:2px}.dpad button{font-size:20px;box-shadow:0 2px 0 #78927e}.move-icon,.wait-icon{width:20px;height:20px}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;min-width:0;width:100%}.actions button{font-size:10px;padding:3px 4px}.bottom-tools{border:0;border-top:1px solid #567364;padding:4px 0 0;display:flex;flex-direction:row;justify-content:space-between;gap:3px;min-width:0}.bottom-tools p{font-size:9px;min-height:0}.bottom-tools button{padding:3px 6px;min-height:44px;font-size:10px;gap:4px}.result{inset:25px 3px 3px}.result h2{font-size:16px}.result p{font-size:10px}.result button{font-size:10px;padding:4px 6px}.sheet{max-height:calc(100dvh - 12px);padding:10px}.sheet h2{font-size:18px}.mini-stage canvas{max-height:28dvh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+.target-layout canvas{cursor:zoom-in}
+.dpad button.pressed:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #78927e,0 2px 4px #04130f66}
+@media(prefers-reduced-motion:reduce){.dpad button.pressed{transform:none}}
+/* Keep board origins aligned and the three secondary controls together. */
+.board-panel #notice,.target-panel #goal-overview{font-size:12px;min-height:16px;line-height:1.3;padding:0 3px}.board-panel #notice{color:#e4c77f}.actions #show-history{display:flex;justify-content:center;align-items:center;gap:8px;background:#263f37;color:#c3d5c5;border-color:#4f7061;box-shadow:none;font-size:12px}.actions #show-history b{font-size:20px;line-height:1}.command-panel{gap:0;justify-content:center}.controls{gap:24px}
+@media(max-width:800px) and (orientation:portrait){.board-panel #notice,.target-panel #goal-overview{min-height:12px;font-size:10px;padding:0 2px}.board-panel #notice:empty{min-height:12px}.command-panel{display:flex;padding:6px 8px}.controls{gap:24px}.actions{min-width:112px;gap:5px}.actions button{font-size:12px}.actions #show-history{font-size:11px;gap:5px}.actions #show-history b{font-size:17px}}
+@media(max-width:420px) and (orientation:portrait){.controls{gap:18px}.actions{min-width:104px;gap:4px}.actions button{font-size:11.5px}.actions #show-history{font-size:10.5px}}
+@media(orientation:landscape) and (max-height:510px){.board-panel #notice,.target-panel #goal-overview{min-height:12px;font-size:9px;padding:0 2px}.command-panel{display:grid}.controls{gap:8px}.actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;min-width:0}.actions #show-history{grid-column:1/-1;font-size:10px;min-height:44px}}
+/* V11 — the maze is the focal point; the goal is a compact, immediately visible reference. */
+.layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);gap:14px;align-items:start;align-content:start}
+.main-column,.reference-column{display:flex;flex-direction:column;gap:10px;min-width:0}.main-column .board-panel,.reference-column .target-panel,.reference-column .command-panel,.main-column .legend-wrap{grid-column:auto;grid-row:auto}
+.board-panel{padding:14px;gap:8px}.board-panel .paneltop h2{font-size:clamp(23px,2.4vw,32px)}.board-panel .stage{padding:5px 7px 7px}.board-panel .stage canvas{max-height:calc(100dvh - 235px)}
+.target-panel{padding:10px;gap:5px}.target-header strong{font-size:clamp(18px,1.65vw,23px)}.target-layout canvas{width:100%;max-height:210px;min-height:70px}.target-stage-label{font-size:11px}.target-panel #goal-overview{font-size:12px;line-height:1.25}
+.legend-wrap{padding:5px 8px}.legend{justify-content:flex-start;gap:5px 14px}.command-panel{padding:10px;gap:0}.controls{gap:18px}.actions{min-width:112px}
+@media(max-width:800px) and (orientation:portrait){.layout{grid-template-columns:1fr;gap:5px}.main-column,.reference-column{gap:5px}.board-panel{padding:6px 8px;gap:4px}.board-panel .paneltop h2{font-size:21px}.board-panel .stage{padding:2px 3px 3px}.board-panel .stage canvas{max-height:min(23dvh,180px)}.target-panel{padding:5px 7px;gap:3px}.target-header strong{font-size:18px}.target-layout{padding:2px 4px 4px;display:grid;grid-template-columns:minmax(0,1fr);gap:1px}.target-layout canvas{width:70%;max-width:300px;max-height:min(12dvh,102px);margin:auto;min-height:60px}.target-stage-label{font-size:10px}.target-panel #goal-overview{font-size:10px;line-height:1.2}.command-panel{padding:6px 8px}.legend-wrap{padding:3px 6px}.legend{gap:2px 5px;font-size:10px}.controls{gap:24px}}
+@media(max-width:420px) and (orientation:portrait){.layout,.main-column,.reference-column{gap:4px}.board-panel{padding:5px 7px}.board-panel .stage canvas{max-height:min(22dvh,167px)}.target-layout canvas{width:70%;max-height:min(11.8dvh,95px)}.target-header strong{font-size:17px}.target-panel{padding:4px 7px}.target-panel #goal-overview{font-size:9.5px}.legend-wrap{padding:3px 5px}.legend{font-size:9.5px;gap:2px 4px}.controls{gap:18px}}
+@media(orientation:landscape) and (max-height:820px){.layout{gap:10px}.main-column,.reference-column{gap:7px}.board-panel{padding:11px;gap:6px}.board-panel .stage canvas{max-height:calc(100dvh - 235px)}.target-panel{padding:8px;gap:5px}.target-layout canvas{max-height:180px}.command-panel{padding:8px}.controls{gap:15px}}
+@media(orientation:landscape) and (max-height:510px){.layout{grid-template-columns:minmax(0,1.42fr) minmax(285px,1fr);gap:6px}.main-column,.reference-column{gap:5px}.board-panel,.target-panel,.command-panel,.legend-wrap{padding:5px;border-radius:9px}.board-panel .paneltop h2{font-size:18px}.board-panel .stage{padding:2px 3px 3px}.board-panel .stage canvas{max-height:calc(100dvh - 152px);min-height:70px}.target-header strong{font-size:16px}.target-panel{gap:2px}.target-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:1px 3px 3px}.target-layout canvas{width:76%;max-height:82px;min-height:55px;margin:auto}.target-stage-label{font-size:9px;padding:1px 3px}.target-panel #goal-overview{font-size:9px;min-height:11px}.command-panel{display:flex;padding:5px}.controls{display:flex;grid-template-columns:none;gap:7px;align-items:center}.actions{display:grid;grid-template-columns:1fr;gap:3px;min-width:92px;width:auto}.actions #show-history{grid-column:auto}.actions button{font-size:10px}.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}.legend-wrap{padding:4px 5px}.legend{font-size:9.5px;gap:3px 6px;justify-content:flex-start}}
+@media(orientation:landscape) and (max-height:510px){#app{padding:3px 6px;gap:3px}.layout{grid-template-rows:auto;align-content:start}.main-column,.reference-column{gap:4px}.target-layout canvas{max-height:72px}.board-panel,.target-panel,.command-panel,.legend-wrap{padding:4px}.board-panel .stage-label,.target-stage-label{padding:1px 3px}}
+@media(orientation:landscape) and (max-height:510px){.board-panel .stage canvas{max-height:min(47dvh,188px)}}
+
+/* V15 large three-role key, same single-screen structure. */
+.legend{justify-content:space-around;gap:5px 16px;font-size:13px}.legend .icon{width:28px;height:28px}.legend span{gap:7px}
+@media(max-width:800px) and (orientation:portrait){.legend{justify-content:space-around;font-size:11px;gap:4px}.legend .icon{width:24px;height:24px}}
+@media(orientation:landscape) and (max-height:510px){.legend{font-size:10px;gap:4px}.legend .icon{width:22px;height:22px}}
+
+/* V17 — terminal is a compact normal-flow control panel, never an overlay. */
+.command-panel .result{position:static;inset:auto;z-index:auto;width:100%;padding:6px;background:#244239;border:1px solid #c7b878;border-radius:9px;display:flex;flex-direction:column;align-items:center;gap:5px;animation:none}.result .win-copy{text-align:center}.result h2{font-size:20px}.result p{font-size:11px}.result .win-actions{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;width:100%}.result .win-actions button{margin:0;min-height:44px;padding:5px 8px;white-space:nowrap;font-size:12px}.result .win-actions #terminal-next{background:#dfc481;color:#253e32;border-color:#edcf8f}
+@media(max-width:420px) and (orientation:portrait){.command-panel .result{padding:6px}.result h2{font-size:17px}.result p{font-size:10px}.result .win-actions{gap:4px}.result .win-actions button{padding:4px 6px;font-size:11px}}
+@media(orientation:landscape) and (max-height:510px){.command-panel .result{padding:4px;gap:3px}.result h2{font-size:15px}.result p{font-size:10px}.result .win-actions button{padding:4px 6px;font-size:10px}}
+
+/* V18: a single quiet game stage, not nested dashboard cards. */
+:root{--bg:#111d22;--panel:#1a3035;--panel-top:#20363c;--well:#13262b;--border:#3b555b;--ink:#f1efe4;--muted:#a9bab8;--accent:#e5bf76}
+body{background:radial-gradient(ellipse at 48% 0%,#263c3e 0%,#172a2f 44%,#101d24 100%);color:var(--ink)}
+body::before{display:none}
+#app{padding:clamp(10px,1.5vw,22px);gap:12px;max-width:1460px}
+.mast{gap:12px;align-items:center}
+.brand{gap:8px}.brand h1{font-size:clamp(22px,2.1vw,30px);letter-spacing:-.04em;color:#f5f1e8}
+.brand-mark{border:0;background:#253c40;box-shadow:none;border-radius:11px}
+.header-tools{gap:6px}.header-tools button{background:#253d43;border:1px solid #3b555b;color:#dbe7e4;border-radius:9px;font-size:13px}
+nav{background:#172b31;border:0;border-radius:10px;padding:2px;gap:3px}
+nav button{border:0;border-radius:8px;font-size:13px;color:#a9bcbd;font-weight:650}
+nav button b{background:transparent;color:#adc1c1;font-size:13px;border-radius:5px}
+nav button.active{background:#304b51;color:#f4e8c6;box-shadow:inset 0 -2px 0 #e1bc73;border:0}
+nav button.active b{background:#e5bf76;color:#233b40}
+nav button.completed b{background:#a2ccad;color:#1c3c3b}
+.layout{grid-template-columns:minmax(0,1.72fr) minmax(295px,1fr);gap:20px;align-items:start}
+.main-column,.reference-column{gap:12px;min-width:0}
+.panel{background:transparent;border:0;box-shadow:none;border-radius:0;padding:0}
+.board-panel{padding:0;gap:6px}
+.board-panel .paneltop{min-height:0;align-items:center;padding:0 3px}
+.board-panel .paneltop h2{font-size:clamp(23px,2.5vw,34px);font-weight:820}
+.paneltop p{color:#acbdc0;font-size:12px;margin-top:3px;line-height:1.2}
+.counter{color:#aebec0;font-size:11px;gap:4px}.counter strong{color:#f3e4be;font-size:clamp(27px,2.5vw,34px)}
+.board-panel .stage{background:#14272c;border:0;border-radius:13px;box-shadow:0 8px 24px #07111480;padding:6px;overflow:hidden}
+.stage-label{padding:3px 6px 1px;color:#9eb5b8;font-size:11px;font-weight:650}
+.stage-label span:last-child{color:#e9c98a;font-weight:800}
+.board-panel .stage canvas{width:100%;max-height:calc(100dvh - 200px);min-height:70px}
+.board-panel #notice{padding:0 3px;min-height:16px;font-size:12px;color:#e5bf76}
+.legend-wrap{background:transparent;border:0;border-radius:0;padding:1px 4px}
+.legend{justify-content:space-between;flex-wrap:nowrap;gap:7px;font-size:12px;color:#b3c7c8;font-weight:650}
+.legend .role-key{gap:4px}.legend span span{white-space:nowrap}
+.legend .icon{width:24px;height:24px}.legend .pad-key{width:22px;height:22px}
+.target-panel{background:#20353a;border:0;border-radius:12px;padding:9px 10px 8px;gap:5px}
+.target-header{padding:0 2px;color:#e6cd94;min-height:44px}
+.target-header strong{font-size:clamp(19px,1.7vw,24px);font-weight:800}
+.target-progress{color:#bcbda9;font-size:11px;gap:4px}.target-progress #goal-count{color:#e5bf76}.target-progress b{font-size:20px}
+.target-layout{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;display:flex;flex-direction:column;gap:0}
+.target-stage-label{justify-content:flex-end;padding:0 3px;color:#e6bf78;font-size:10px}
+.target-stage-label span:first-child{display:none}
+.target-stage-label:has(#target-delay:empty){display:none}
+.target-layout canvas{width:94%;margin:auto;max-height:235px;min-height:65px}
+.target-panel #goal-overview{padding:0 3px;font-size:12px;line-height:1.25;min-height:0;color:#c0ccca;text-align:center}
+.command-panel{background:transparent;border:0;box-shadow:none;padding:5px 0;gap:0}
+.controls{gap:18px;align-items:center}
+.dpad{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,47px);gap:4px}
+.dpad button{color:#e7efe8;background:linear-gradient(155deg,#45616a,#334b53);border:1px solid #58727a;border-radius:9px;box-shadow:0 3px 0 #192e33,inset 0 1px 0 #ffffff15;font-weight:780}
+.dpad button:nth-child(3){color:#26353a;background:linear-gradient(155deg,#e5c47e,#cfa65d);border-color:#f2d99b;box-shadow:0 3px 0 #92713c,inset 0 1px 0 #ffffff36}
+.dpad button:active,.dpad button.pressed:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #192e33}
+.move-icon,.wait-icon{width:22px;height:22px;stroke-width:2.2}
+.actions{min-width:116px;gap:5px}
+.actions button,.actions #show-history{background:#263f45;border:1px solid #426068;border-radius:9px;box-shadow:0 2px 0 #172b31;color:#dce8e6;font-size:12px}
+.actions #show-history{font-size:11px;gap:5px}
+.command-panel .result{background:#20383c;border:0;border-left:3px solid #e5bf76;border-radius:9px;padding:8px;gap:6px;box-shadow:none}
+.result .win-actions button{background:#2d464e;border:1px solid #456068;color:#e7eeeb;border-radius:8px}
+.result .win-actions #terminal-next{background:#e5bf76;border-color:#f0d293;color:#26343a}
+.sheet{background:#243d44;border:1px solid #52686b;box-shadow:0 16px 60px #071014c9;border-radius:14px}
+.sheet-close{background:#365159;border:1px solid #587078}.mini-stage{border:0;background:#14272c}
+.check{background:#2b454b;border:0}.check.ok{background:#3d5c52}
+@media(max-width:800px) and (orientation:portrait){
+ #app{padding:8px 9px;gap:8px}.mast{display:grid;grid-template-columns:1fr auto;gap:5px}.brand h1{font-size:23px}.brand-mark{width:31px;height:31px}.header-tools button{font-size:12px;padding:4px 8px}
+ .mast nav{grid-area:2/1/3/3;max-width:none;padding:1px;gap:2px}.mast nav button{padding:2px;font-size:12px}
+ .layout{grid-template-columns:1fr;gap:8px}.main-column,.reference-column{gap:5px}
+ .board-panel .paneltop{padding:0 1px}.board-panel .paneltop h2{font-size:22px}.paneltop p{font-size:11px}.counter strong{font-size:27px}
+ .board-panel .stage{padding:3px 4px 3px;border-radius:10px}.board-panel .stage canvas{max-height:min(26dvh,201px)}
+ .stage-label{font-size:10px;padding:1px 4px}.board-panel #notice{font-size:10px;min-height:12px;padding:0 1px}
+ .legend-wrap{padding:0 1px}.legend{font-size:10px;gap:3px}.legend .role-key{gap:2px}.legend .icon{width:20px;height:20px}.legend .pad-key{width:18px;height:18px}
+ .target-panel{padding:5px 7px 6px;border-radius:10px;gap:3px}.target-header strong{font-size:18px}.target-progress{font-size:10px}
+ .target-layout canvas{width:80%;max-height:min(15dvh,116px);min-height:60px}.target-panel #goal-overview{font-size:10px;line-height:1.2}
+ .command-panel{padding:4px 0}.controls{gap:20px}.dpad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,44px);gap:3px}
+ .actions{min-width:108px;gap:4px}.actions button{font-size:11px}.actions #show-history{font-size:10.5px}
+ .result .win-actions button{font-size:11px}
+}
+@media(max-width:420px) and (orientation:portrait){
+ #app{padding:7px;gap:6px}.layout{gap:6px}.main-column,.reference-column{gap:4px}.board-panel .stage canvas{max-height:min(25dvh,192px)}
+ .target-layout canvas{width:80%;max-height:min(14.5dvh,110px)}
+ .legend{font-size:9.5px}.legend .icon{width:19px;height:19px}.legend .pad-key{width:17px;height:17px}
+ .target-panel #goal-overview{font-size:9.5px}.controls{gap:16px}
+}
+@media(orientation:landscape) and (max-height:820px){#app{gap:8px}.layout{gap:14px}.main-column,.reference-column{gap:7px}.target-layout canvas{max-height:195px}}
+@media(orientation:landscape) and (max-height:510px){
+ #app{padding:4px 8px;gap:4px}.mast{gap:5px}.brand h1{font-size:19px}.header-tools button{font-size:10px;padding:4px 6px}
+ .layout{grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:8px}.main-column,.reference-column{gap:4px}
+ .board-panel .paneltop h2{font-size:18px}.paneltop p{font-size:9px}.counter strong{font-size:22px}
+ .board-panel .stage{padding:2px 3px;border-radius:8px}.board-panel .stage canvas{max-height:min(53dvh,205px)}
+ .stage-label{font-size:9px;padding:1px 3px}.board-panel #notice{min-height:11px;font-size:9px}
+ .legend{font-size:9px;gap:4px}.legend .role-key{gap:2px}.legend .icon{width:18px;height:18px}.legend .pad-key{width:16px;height:16px}
+ .target-panel{padding:3px 5px;gap:1px;border-radius:8px}.target-header strong{font-size:16px}.target-layout canvas{width:82%;max-height:90px;min-height:55px}.target-panel #goal-overview{font-size:9px}
+ .command-panel{padding:2px 0;display:flex}.controls{gap:7px}.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:2px}
+ .actions{min-width:92px;gap:3px}.actions button{font-size:10px}.actions #show-history{font-size:10px}
+ .command-panel .result{padding:4px;gap:3px}.result .win-actions button{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.dpad button.pressed{transform:none!important}button{transition:none!important}}
+</style></head>
+<body><main id="app">
+<header class="mast"><div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><b></b></span><h1 data-i18n="title">因果迷宫</h1></div><nav id="chapters" aria-label="关卡"></nav><div class="header-tools"><button id="language" aria-label="Switch language">EN</button><button id="help" data-i18n="help">怎么玩</button></div></header>
+<div class="layout"><div class="main-column"><section class="panel board-panel">
+<div class="paneltop"><div><h2 id="chapter"></h2><p id="desc"></p></div><div class="counter"><strong id="turn">0</strong><span id="maxturn" data-i18n="steps">步</span></div></div>
+<div class="stage"><div class="stage-label"><span data-i18n="currentView">当前</span><span id="delay-label"></span></div><canvas id="board" width="1000" height="520" tabindex="0"></canvas></div>
+<p id="notice" role="status"></p>
+</section>
+<div class="legend-wrap"><div class="legend" aria-label="地图图例"><span class="role-key"><canvas class="icon" data-icon="hero" width="64" height="64" aria-hidden="true"></canvas><canvas class="icon pad-key" data-icon="body" width="64" height="64" aria-hidden="true"></canvas><span data-i18n="legendBody">本体／板</span></span><span class="role-key"><canvas class="icon" data-icon="echo" width="64" height="64" aria-hidden="true"></canvas><canvas class="icon pad-key" data-icon="shadow" width="64" height="64" aria-hidden="true"></canvas><span data-i18n="legendShadow">影子／板</span></span><span class="role-key"><canvas class="icon" data-icon="trail" width="64" height="64" aria-hidden="true"></canvas><canvas class="icon pad-key" data-icon="cable" width="64" height="64" aria-hidden="true"></canvas><span data-i18n="legendCable">连线／板</span></span></div></div>
+</div><div class="reference-column"><section class="panel target-panel">
+<div class="target-card"><button id="show-archive" class="target-header"><strong data-i18n="goalTitle">目标</strong><span class="target-progress"><span id="goal-count"></span><span data-i18n="details">要求</span><b aria-hidden="true">›</b></span></button><div class="target-layout"><div class="stage-label target-stage-label"><span data-i18n="targetView">完成时</span><span id="target-delay"></span></div><canvas id="target-board" width="600" height="300" aria-label="目标画面"></canvas></div></div><p id="goal-overview"></p>
+</section>
+<section class="panel command-panel">
+<div class="controls" id="play-controls"><div class="dpad"><button data-action="U" aria-label="向上"><svg class="move-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m-6-8 6-6 6 6"/></svg></button><button data-action="L" aria-label="向左"><svg class="move-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-8-6-6 6 6 6"/></svg></button><button data-action="W" aria-label="等待"><svg class="wait-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><small data-i18n="wait">等待</small></button><button data-action="R" aria-label="向右"><svg class="move-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button data-action="D" aria-label="向下"><svg class="move-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></button></div><div class="actions"><button id="undo">↶ <span data-i18n="undo">撤销</span></button><button id="reset">↺ <span data-i18n="reset">重来</span></button><button id="show-history"><span data-i18n="history">行动回放</span><b aria-hidden="true">›</b></button></div></div><div class="result" id="result" role="status" hidden></div>
+
+</section>
+</div></div>
+<section class="sheet" id="archive-panel" role="dialog" aria-modal="true" hidden><div class="sheet-top"><div><h2 data-i18n="archive">目标画面</h2><p id="archive-summary"></p></div><button class="sheet-close" data-close-sheet data-i18n="back">返回游戏</button></div><p id="future-summary"></p><div class="mini-stage"><canvas id="future" width="600" height="320"></canvas></div><div id="checks" class="checks"></div></section>
+<section class="sheet" id="timeline-panel" role="dialog" aria-modal="true" hidden><div class="sheet-top"><div><h2 data-i18n="history">行动回放</h2><p id="read-label"></p></div><button class="sheet-close" data-close-sheet data-i18n="back">返回游戏</button></div><h3 data-i18n="entered">你走过的位置</h3><div id="history" class="commands"></div><p id="log"></p></section>
+<section class="sheet" id="help-panel" role="dialog" aria-modal="true" hidden><div class="sheet-top"><h2 data-i18n="help">怎么玩</h2><button class="sheet-close" data-close-sheet data-i18n="back">返回游戏</button></div><div id="help-content" class="help-content"></div></section>
+<div id="sheet-shade" hidden></div></main><script>(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.Causal=api})(globalThis,function(){
+"use strict";
+const ACT={U:[0,-1],D:[0,1],L:[-1,0],R:[1,0],W:[0,0]},copy=o=>JSON.parse(JSON.stringify(o)),pos=p=>({x:p.x,y:p.y}),same=(a,b)=>a.x===b.x&&a.y===b.y;
+const validDelay=d=>Number.isInteger(d)&&d>=1&&d<=4;
+function parse(spec){
+ const rows=spec.map;if(!Array.isArray(rows)||!rows.length||!rows[0].length||rows.some(r=>typeof r!=="string"||r.length!==rows[0].length))throw Error("invalid map");
+ const starts={},gates={},plates={},pads={};const gateSpec=spec.gates||{},plateSpec=spec.plates||{},delaySpec=spec.delays||{};
+ for(const [tag,type] of Object.entries(plateSpec))if(!["body","shadow","cable"].includes(type))throw Error("invalid plate type "+tag);
+ for(const [tag,definition] of Object.entries(gateSpec))if(!["all","any"].includes(definition.mode)||!Array.isArray(definition.plates)||!definition.plates.length||definition.plates.some(t=>!Object.hasOwn(plateSpec,t)))throw Error("invalid gate definition "+tag);
+ for(const d of Object.values(delaySpec))if(d!==1&&d!==-1)throw Error("invalid switch delta");
+ for(let y=0;y<rows.length;y++)for(let x=0;x<rows[y].length;x++){
+  const c=rows[y][x],p={x,y};if(c==="H"){if(starts.H)throw Error("duplicate start");starts.H=p}
+  else if(Object.hasOwn(gateSpec,c)){(gates[c]||=[]).push(p)}
+  else if(Object.hasOwn(plateSpec,c)){(plates[c]||=[]).push(p)}
+  else if(Object.hasOwn(delaySpec,c)){pads[c]=delaySpec[c]}
+  else if(!"#.".includes(c))throw Error("unknown map tile "+c)
+ }
+ if(!starts.H)throw Error("missing shared start");starts.E=pos(starts.H);
+ if(!validDelay(spec.initialDelay))throw Error("invalid initial delay");
+ return {...copy(spec),width:rows[0].length,height:rows.length,starts,gatesByTile:gates,platesByTile:plates,pads,plates:copy(plateSpec),gates:copy(gateSpec)};
+}
+function tile(level,p){return level.map[p.y]?.[p.x]||"#"}
+function detect(level,hero,echo,cable,options={}){
+ const powered={},cableTags=new Set(cable.map(p=>tile(level,p)));
+ for(const [tag,type] of Object.entries(level.plates)){
+  powered[tag]=type==="body"?tile(level,hero)===tag:type==="shadow"?!options.disableShadow&&tile(level,echo)===tag:!options.disableCable&&(options.endpointCable?[hero,echo].some(p=>tile(level,p)===tag):cableTags.has(tag));
+ }
+ const doors={};for(const [tag,def] of Object.entries(level.gates)){
+  const bits=def.plates.map(k=>powered[k]===true);
+  doors[tag]=!options.disableDoors&&(def.mode==="all"?bits.every(Boolean):bits.some(Boolean));
+ }
+ return {doors,powered};
+}
+function initial(level,options={}){const hero=pos(level.starts.H),echo=pos(hero),positions=[pos(hero)],cable=[pos(hero)];
+ return {turn:0,hero,echo,positions,cable,delay:level.initialDelay,...detect(level,hero,echo,cable,options),history:[],log:[],last:null};
+}
+function move(level,s,p,action){
+ const [dx,dy]=ACT[action],next={x:p.x+dx,y:p.y+dy},c=tile(level,next);
+ const blocked=action!=="W"&&(c==="#"||(Object.hasOwn(s.doors,c)&&!s.doors[c]));
+ return {p:blocked?pos(p):next,blocked};
+}
+function displacement(old,next){
+ const dx=next.x-old.x,dy=next.y-old.y;
+ for(const [a,d] of Object.entries(ACT))if(dx===d[0]&&dy===d[1])return a;
+ return "J";
+}
+function step(level,s,action,options={}){
+ if(!Object.hasOwn(ACT,action))throw Error("bad action");
+ const t=s.turn+1,h=move(level,s,s.hero,action),positions=[...s.positions,pos(h.p)],read=Math.max(0,t-s.delay),echo=pos(positions[read]),cable=positions.slice(read).map(pos);
+ const entrants=[];
+ // Count actual endpoint entry per physical tile; sum signed deltas and clamp once.
+ for(const [who,old,next] of [["echo",s.echo,echo],["hero",s.hero,h.p]]){
+  const tag=tile(level,next);
+  if(!options.disableDelay&&!same(old,next)&&Object.hasOwn(level.pads,tag)){
+   const delta=level.pads[tag];if((delta>0&&options.disablePlus)||(delta<0&&options.disableMinus))continue;
+   const existing=entrants.find(e=>same(e.position,next));
+   if(existing)existing.who="both";else entrants.push({who,tag,delta,position:pos(next)});
+  }
+ }
+ const switchDelta=entrants.reduce((sum,e)=>sum+e.delta,0),delay=Math.max(1,Math.min(4,s.delay+switchDelta));
+ for(const entry of entrants)entry.delay=delay;
+ const {doors,powered}=detect(level,h.p,echo,cable,options),prev=s.last?.read??0;
+ const last={turn:t,heroAction:action,echoAction:displacement(s.echo,echo),echoMoved:!same(s.echo,echo),echoPosition:pos(echo),heroPosition:pos(h.p),usedDelay:s.delay,read,previousRead:prev,readChange:s.last===null?"start":read===prev?"repeat":read<prev?"rewind":read===prev+1?"normal":"skip",heroBlocked:h.blocked,echoBlocked:false,entrants,switchDelta,delayDelta:delay-s.delay,delayAfter:delay,doorsBefore:{...s.doors},doorsAfter:{...doors},poweredBefore:{...s.powered},poweredAfter:{...powered},cable:cable.map(pos)};
+ return {turn:t,hero:pos(h.p),echo,positions,cable,delay,doors,powered,history:[...s.history,action],log:[...s.log,last],last};
+}
+function nextPreview(level,s,count=4){
+ let cur=s;const out=[];
+ for(let i=0;i<count;i++){
+  cur=step(level,cur,"W");
+  out.push({t:cur.turn,index:cur.last.read,action:cur.last.echoAction,position:pos(cur.echo),blocked:false,delayAfter:cur.delay});
+ }
+ return out;
+}
+// Historical compatibility; no future movement claim. Use nextPreview with the actual level.
+function nextPlan(s,count=6){return Array.from({length:count},(_,i)=>{const t=s.turn+i+1,index=Math.max(0,t-s.delay);return {t,index,action:null,conditional:true}})}
+function actionAt(history,index){return index<1||index>history.length?"W":history[index-1]}
+function historyTrail(s,level){return {points:s.cable.map(pos),origin:pos(s.echo),echo:pos(s.echo),mismatch:false}}
+return {ACT,parse,initial,step,tile,same,nextPreview,historyTrail,nextPlan,actionAt,detect,displacement};
+});
+</script><script>const LEVELS=[
+ {id:"shadow",name:"接力开门",en:"The Shadow Relay",subtitle:"影子压力板",description:"让影子走进侧边压力板，掩护你穿过门。",map:["#########","#H..A...#","#..a#...#","#########"],initialDelay:3,gates:{A:{plates:["a"],mode:"all"}},plates:{a:"shadow"},delays:{},target:{par:8,hero:{x:5,y:1},echo:{x:3,y:2},doors:{A:true}}},
+ {id:"cable",name:"穿线供电",en:"Live Junction",subtitle:"线缆压力板",description:"让线缆穿过中央压力板，两端分别到达目标。",map:["#########","#H..#...#","#..aA...#","#...#...#","#########"],initialDelay:4,gates:{A:{plates:["a"],mode:"all"}},plates:{a:"cable"},delays:{},target:{par:7,hero:{x:5,y:2},echo:{x:2,y:3},doors:{A:true},powered:{a:true}}},
+ {id:"network",name:"正负接力",en:"Switch Relay",subtitle:"增减延迟",description:"调节延迟，让三种压力板同时有效。",map:["##########","#H++abAcB#","###.-#####","##########"],initialDelay:1,gates:{A:{plates:["a","b"],mode:"all"},B:{plates:["c"],mode:"all"}},plates:{a:"shadow",b:"cable",c:"body"},delays:{"+":1,"-":-1},target:{par:9,hero:{x:7,y:1},echo:{x:4,y:1},delay:3,doors:{A:true,B:true},powered:{a:true,b:true,c:true}}}
+];
+if(typeof module==="object")module.exports=LEVELS;
+</script><script>(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.Objectives=api})(globalThis,function(){
+const same=(a,b)=>a.x===b.x&&a.y===b.y;
+function eventMatches(e,rule){
+ if(rule.kind==="doorOpened")return !e.doorsBefore[rule.gate]&&e.doorsAfter[rule.gate]===true;
+ if(rule.kind==="readChange")return e.readChange===rule.value;
+ if(rule.kind==="delayChange")return e.delayAfter!==e.usedDelay;
+ if(rule.kind==="delayIncrease")return e.delayAfter>e.usedDelay;
+ if(rule.kind==="delayDecrease")return e.delayAfter<e.usedDelay;
+ throw Error("unknown event "+rule.kind);
+}
+function checks(s,target){
+ const out=[];
+ if(target.hero)out.push({kind:"hero",ok:same(s.hero,target.hero),label:"本体到达目标"});
+ if(target.echo)out.push({kind:"echo",ok:same(s.echo,target.echo),label:"影子到达目标"});
+ if(target.delay!==undefined)out.push({kind:"delay",ok:s.delay===target.delay,label:"延迟 = "+target.delay});
+ for(const [gate,wanted] of Object.entries(target.doors||{}))out.push({kind:"gate",gate,ok:s.doors[gate]===wanted,label:"门 "+gate+" "+(wanted?"开启":"关闭")});
+ for(const [plate,wanted] of Object.entries(target.powered||{}))out.push({kind:"powered",plate,ok:s.powered[plate]===wanted,label:"压力板 "+plate+" "+(wanted?"通电":"断电")});
+ for(const rule of target.events||[])out.push({kind:"event",rule,ok:s.log.some(e=>eventMatches(e,rule)),label:rule.kind==="doorOpened"?"门 "+rule.gate+" 曾开启":rule.kind==="readChange"?"曾出现 "+rule.value:rule.kind==="delayIncrease"?"曾增加延迟":rule.kind==="delayDecrease"?"曾减少延迟":"曾改变延迟"});
+ return out;
+}
+function won(s,target){return checks(s,target).every(c=>c.ok)}
+function withinPar(s,target){return Number.isInteger(target.par)&&won(s,target)&&s.turn<=target.par}
+const normalTarget=target=>({...target}),normalChecks=checks,normalWon=won;
+return {checks,won,eventMatches,withinPar,normalTarget,normalChecks,normalWon};
+});
+</script><script>const LANGS={
+zh:{legendBody:"本体 / 板",legendShadow:"影子 / 板",legendCable:"连线 / 板",details:"条件",targetView:"完成状态",title:"因果迷宫",help:"怎么玩",hero:"你",echo:"影子",gate:"门",bodyPlate:"本体板",shadowPlate:"影子板",cablePlate:"线缆板",clock:"延迟±1",steps:"步",wait:"等待",undo:"撤销",reset:"重来",back:"返回",currentView:"当前",goalTitle:"目标",archive:"目标画面",history:"行动回放",entered:"你走过的位置",names:["接力开门","穿线供电","正负接力"],tabs:["影子","线缆","延迟"],descs:["让影子替你踩住压力板。","两人离开板，线缆也能供电。","◆ 门：影子＋连线；● 门：本体。"],overviews:["你穿过门，影子踩住板","两人离板，线须经过亮板","两门开启，延迟 3 步；线过亮板"],delay:n=>"延迟 "+n+" 步",nextDelay:n=>"下一步 "+n+" 步",matched:(a,b)=>a+"/"+b,par:n=>"参考 "+n+" 步（不限步数）",future:"满足下面所有条件即可过关。",targetCableNote:"亮板内短虚线表示必须有线经过，不是完整路线。",switchSummary:s=>{const n=s.switchDelta,d=s.delayAfter;return (n===0?"增减抵消":(n>0?"+":"")+n+(Math.abs(n)>1?" 叠加":"")+(s.delayDelta===0?"（已达界限）":""))+" · 下步延迟 "+d+" 步"},heroCheck:"你到达目标",echoCheck:"影子到达目标",delayCheck:n=>"延迟为 "+n+" 步",doorCheck:(g,o)=>"门 "+g+(o?" 开启":" 关闭"),powerCheck:(p,o)=>p+(o?" 通电":" 断电"),openEvent:g=>"曾打开门 "+g,delayEvent:"曾改变延迟",delayIncrease:"曾增加延迟",delayDecrease:"曾减少延迟",readEvent:{repeat:"影子曾停在同一历史位置",skip:"影子曾跳过历史位置",rewind:"影子曾回到更早位置"},success:"过关！",winDesc:"所有目标都达成了。",star:"达到参考步数 ★",again:"再玩一次",next:"下一关 →",undoStep:"↶ 撤销一步",start:"",blocked:"该格不可通过",moved:n=>"第 "+n+" 步",delayChange:n=>"下步延迟 "+n+" 步",sum:n=>n===0?"增减抵消":n>0?"+"+n:String(n),read:n=>"影子位于你第 "+n+" 步的位置",readStart:"两人从同一位置出发",gone:"本关完成",gateLog:(k,o)=>"门 "+k+"："+(o?"开":"关"),direction:{U:"向上",D:"向下",L:"向左",R:"向右",W:"等待",J:"跳转"},coord:p=>"("+p.x+","+p.y+")",position:n=>"第"+n+"步",rules:[["影子与线缆","影子站在你几步前真正到过的位置；虚线连接这段真实路径。每次移动或等待算一步，撞墙也算。"],["三种压力板","实心脚印板认本体，虚线脚印板认影子，断路板认连线。整块变亮即接通（线缆含两端）。同一形状标记的门和机关对应，门在走完一步后更新。"],["延迟 +1 / −1","你或影子进入开关时，下步改变延迟，范围1～4步。两人同踩一格只算一次；不同格相加后再限制范围。线缆经过或停在原地不触发。"],["目标","让当前位置、门和压力板符合目标画面及其要求，不限步数。"]]},
+en:{legendBody:"Body / pad",legendShadow:"Shadow / pad",legendCable:"Cable / pad",details:"Goals",targetView:"Final state",title:"Causal Maze",help:"How to play",hero:"You",echo:"Shadow",gate:"Gate",bodyPlate:"Body pad",shadowPlate:"Shadow pad",cablePlate:"Cable pad",clock:"Delay ±1",steps:"steps",wait:"Wait",undo:"Undo",reset:"Restart",back:"Back",currentView:"Current",goalTitle:"Target",archive:"Target view",history:"Move replay",entered:"Your past positions",names:["Shadow Relay","Live Junction","Switch Relay"],tabs:["Shadow","Cable","Delay"],descs:["Let your Shadow hold the pad.","The cable powers a pad even after you leave.","◆ Gate: Shadow + cable. ● Gate: Body."],overviews:["Cross the gate; Shadow holds the pad","Both off pad; cable through lit pad","Both gates open · Delay 3 · Cable through lit pad"],delay:n=>"Delay "+n, nextDelay:n=>"Next: "+n,matched:(a,b)=>a+"/"+b,par:n=>"Par "+n+" steps (no limit)",future:"Meet every condition below.",targetCableNote:"The short dashed contact marks a required cable pad, not a full route.",switchSummary:s=>{const n=s.switchDelta,d=s.delayAfter;return (n===0?"Cancelled":(n>0?"+":"")+n+(Math.abs(n)>1?" combined":"")+(s.delayDelta===0?" (limit)":""))+" · Next delay "+d},heroCheck:"You at your marker",echoCheck:"Shadow at its marker",delayCheck:n=>"Delay "+n+" steps",doorCheck:(g,o)=>"Gate "+g+(o?" open":" closed"),powerCheck:(p,o)=>p+(o?" powered":" off"),openEvent:g=>"Opened Gate "+g+" once",delayEvent:"Changed the delay",delayIncrease:"Increased the delay",delayDecrease:"Decreased the delay",readEvent:{repeat:"Shadow repeated a history position",skip:"Shadow skipped history",rewind:"Shadow returned to earlier history"},success:"Level cleared!",winDesc:"Every goal met.",star:"Par reached ★",again:"Play again",next:"Next level →",undoStep:"↶ Undo step",start:"",blocked:"Path blocked",moved:n=>"Step "+n,delayChange:n=>"Next delay "+n,sum:n=>n===0?"Cancelled":n>0?"+"+n:String(n),read:n=>"Shadow at your step "+n+" position",readStart:"Both start at the same position",gone:"Level cleared",gateLog:(k,o)=>"Gate "+k+": "+(o?"open":"closed"),direction:{U:"Up",D:"Down",L:"Left",R:"Right",W:"Wait",J:"Jump"},coord:p=>"("+p.x+","+p.y+")",position:n=>"Step "+n,rules:[["Shadow and cable","The Shadow occupies your real position from a few steps ago. The dashed cable follows that exact path. A move, wait or blocked attempt counts as a step."],["Three pads","Solid-footprint pads respond to Body, dashed-footprint pads to Shadow, broken-circuit pads to the cable. The whole tile lights when powered, including cable endpoints. Matching shape marks link pads to gates. Gates update after each step."],["Delay +1 / −1","Entering a switch changes delay next step, bounded to 1–4. Same-cell entry counts once; different cells sum before clamping. Standing or cable contact does not trigger."],["Target","Match the target view and every requirement. No step limit."]]}
+};
+</script><script>(()=>{
+"use strict";const E=window.Causal,O=window.Objectives,$=id=>document.getElementById(id),glyph={U:"↑",D:"↓",L:"←",R:"→",W:"◷",J:"↝"};let levelIndex=0,level,state,stack=[],completed=new Set(),sheet=null,frame=0;const sessions=new Map();
+let lang=(navigator.language||"en").toLowerCase().startsWith("zh")?"zh":"en";const T=()=>LANGS[lang],board=$("board"),future=$("future"),targetBoard=$("target-board");
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.closePath()}
+// Shared person silhouette; the solid and hollow-dashed forms are used for both roles and pads.
+function personShape(ctx){
+ ctx.beginPath();ctx.arc(0,-.23,.148,0,Math.PI*2);
+ ctx.moveTo(-.19,.03);ctx.quadraticCurveTo(-.20,-.07,-.12,-.08);ctx.lineTo(.12,-.08);ctx.quadraticCurveTo(.20,-.07,.19,.03);ctx.lineTo(.145,.16);ctx.lineTo(.13,.36);ctx.lineTo(.035,.36);ctx.lineTo(0,.19);ctx.lineTo(-.035,.36);ctx.lineTo(-.13,.36);ctx.lineTo(-.145,.16);ctx.closePath();
+}
+function actor(ctx,x,y,u,ghost){
+ ctx.save();ctx.translate(x,y);ctx.scale(u,u);ctx.lineCap="round";ctx.lineJoin="round";
+ // A small ground shadow and offset highlight give the actual tokens a separate, raised presence.
+ ctx.fillStyle=ghost?"#10282d88":"#18272bb0";ctx.beginPath();ctx.ellipse(0,.365,.21,.075,0,0,Math.PI*2);ctx.fill();
+ personShape(ctx);
+ if(ghost){ctx.setLineDash([.085,.052]);ctx.strokeStyle="#102b2d";ctx.lineWidth=.10;ctx.stroke();ctx.strokeStyle="#87fff1";ctx.lineWidth=.053;ctx.stroke();ctx.setLineDash([])}
+ else{
+  ctx.fillStyle="#ffc866";ctx.fill();ctx.strokeStyle="#36260f";ctx.lineWidth=.055;ctx.stroke();
+  ctx.save();personShape(ctx);ctx.clip();ctx.fillStyle="#e6a64f";ctx.fillRect(.045,-.10,.20,.49);ctx.restore();
+  ctx.fillStyle="#fff1b7";ctx.beginPath();ctx.arc(-.025,-.245,.107,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="#ffe2a2";ctx.lineWidth=.028;ctx.beginPath();ctx.moveTo(-.13,.006);ctx.lineTo(-.105,.19);ctx.stroke();
+ }
+ ctx.restore();
+}
+const channelGlyph=k=>({A:"◆",B:"●",C:"▲",D:"■"}[k]||String(k));
+const channelKind=k=>({A:"diamond",B:"circle",C:"triangle",D:"square"}[k]||"diamond");
+function symbol(ctx,x,y,u,type,opt={}){
+ ctx.save();ctx.translate(x,y);ctx.scale(u,u);ctx.lineCap="round";ctx.lineJoin="round";
+ const txt=(v,yy,color,size=.22,xx=0)=>{ctx.fillStyle=color;ctx.font="800 "+size+"px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(v,xx,yy)};
+ const line=(points,color,width=.046,dash=[])=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();points.forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.stroke();ctx.setLineDash([])};
+ const dot=(xx,yy,r,fill,stroke,width=.03)=>{ctx.beginPath();ctx.arc(xx,yy,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}};
+ const channelOutline=(k,r,on)=>{
+  // Large matching outline around the whole mechanism, never a tiny corner code.
+  ctx.beginPath();let m=channelKind(k);
+  if(m==="circle")ctx.arc(0,0,r*.95,0,Math.PI*2);
+  else if(m==="triangle"){ctx.moveTo(0,-r);ctx.lineTo(r,r*.9);ctx.lineTo(-r,r*.9);ctx.closePath()}
+  else if(m==="square"){ctx.rect(-r*.8,-r*.8,r*1.6,r*1.6)}
+  else{ctx.moveTo(0,-r);ctx.lineTo(r,0);ctx.lineTo(0,r);ctx.lineTo(-r,0);ctx.closePath()}
+  const hue=k==="B"?(on?"#fff1ae":"#c19a64"):(on?"#dcfff4":"#8eb1b4");
+  ctx.strokeStyle="#1c2a2b";ctx.lineWidth=.105;ctx.stroke();
+  ctx.strokeStyle=hue;ctx.lineWidth=.052;ctx.stroke();
+ };
+ if(type==="gate"){
+  const on=!!opt.open,k=opt.tag||"A";
+  if(!on){
+   // A red full-cell blocker: immediately reads as solid and impassable.
+   ctx.fillStyle="#b84440";rr(ctx,-.43,-.43,.86,.86,.055);ctx.fill();
+   channelOutline(k,.405,false);
+   line([[-.33,0],[.33,0]],"#341c21",.24);
+   line([[-.31,-.03],[.31,-.03]],"#ffc8b1",.125);
+  }else{
+   // The center becomes the very same walkable floor, with only narrow side rails.
+   ctx.fillStyle="#536268";rr(ctx,-.43,-.43,.86,.86,.045);ctx.fill();
+   channelOutline(k,.405,true);
+   for(const sx of [-1,1]){
+    ctx.fillStyle="#1a3639";rr(ctx,sx*.34-.06,-.33,.12,.66,.025);ctx.fill();
+    line([[sx*.34,-.29],[sx*.34,.29]],k==="B"?"#f8c95f":"#69e1d0",.05);
+   }
+  }
+ }else if(type==="delay"){
+  const negative=opt.tag==="-",both=opt.tag==="±",bg=negative?"#234e78":"#5b377a";
+  ctx.fillStyle=bg;rr(ctx,-.43,-.43,.86,.86,.055);ctx.fill();ctx.strokeStyle=negative?"#75b6ff":"#d6a1ff";ctx.lineWidth=.044;rr(ctx,-.408,-.408,.816,.816,.045);ctx.stroke();
+  txt(both?"±":negative?"−":"+",-.025,"#ffffff",.57,-.125);txt("1",.015,"#ffffff",.36,.19);
+ }else{
+  const on=!!opt.active,shadow=type==="shadow",cable=type==="cable";
+  const colors=cable?{off:"#39404e",on:"#ffe274",dark:"#604414",light:"#f6f5ef"}:shadow?{off:"#17454d",on:"#75e8d8",dark:"#133e45",light:"#8dfff0"}:{off:"#563b1c",on:"#f6b94e",dark:"#38250d",light:"#ffd87f"};
+  // The *entire tile* changes contrast, not a tiny corner lamp or narrow tint.
+  ctx.fillStyle=on?colors.on:colors.off;rr(ctx,-.43,-.43,.86,.86,.06);ctx.fill();
+  const keys=opt.channels||["A"];if(!opt.legend)channelOutline(keys[0]||"A",.397,on);
+  if(!opt.legend&&keys.length>1){ctx.save();ctx.globalAlpha=.8;channelOutline(keys[1],.30,on);ctx.restore()}
+  const ink=on?colors.dark:colors.light;
+  if(cable){
+   // Very large disconnected/connected terminals. The physical gap is itself the off state.
+   const yy=-.015,L=-.205,R=.205;
+   line([[-.36,yy],[L,yy]],ink,.09);line([[R,yy],[.36,yy]],ink,.09);
+   if(on){
+    line([[L,yy],[R,yy]],"#624411",.18);
+    line([[L,yy],[R,yy]],"#fff9cf",.075);
+    line([[R,yy],[.25,yy],[.25,.29]],"#614414",.105);
+    line([[R,yy],[.25,yy],[.25,.29]],"#fff2ad",.052);
+    dot(.25,.29,.08,"#fff4a7","#604414",.038);
+   }else{
+    line([[L,yy],[-.09,yy]],ink,.09);line([[.09,yy],[R,yy]],ink,.09);
+   }
+   for(const dx of [L,R]){
+    dot(dx,yy,.125,on?"#fff6c9":"#a8b1ba",ink,.055);
+    dot(dx,yy,.05,ink,null);
+   }
+  }else if(!opt.occupied){
+   // Flat paired sole-and-heel stamps are engravings in the floor, not avatars.
+   // Their filled/dashed role language and full-tile active contrast stay intact.
+   ctx.fillStyle=on?"#14272c28":"#101e2445";rr(ctx,-.29,-.29,.58,.58,.06);ctx.fill();
+   for(const side of [-1,1]){
+    ctx.save();ctx.translate(side*.126,-.025);ctx.rotate(side*.10);
+    ctx.beginPath();ctx.moveTo(-.067,.034);ctx.quadraticCurveTo(-.091,-.027,-.09,-.105);ctx.quadraticCurveTo(-.078,-.192,0,-.196);ctx.quadraticCurveTo(.078,-.192,.09,-.105);ctx.quadraticCurveTo(.091,-.027,.067,.034);ctx.quadraticCurveTo(0,.060,-.067,.034);ctx.closePath();ctx.roundRect(-.065,.095,.13,.093,.022);
+    if(shadow){ctx.strokeStyle=ink;ctx.lineWidth=.041;ctx.setLineDash([.058,.032]);ctx.stroke();ctx.setLineDash([])}
+    else{ctx.fillStyle=ink;ctx.fill()}
+    ctx.restore();
+   }
+  }
+ }
+ ctx.restore();
+}
+function Cfg(canvas){const unit=Math.min((canvas.width-16)/level.width,(canvas.height-16)/level.height),ox=(canvas.width-level.width*unit)/2,oy=(canvas.height-level.height*unit)/2;return {unit,C:p=>[ox+(p.x+.5)*unit,oy+(p.y+.5)*unit]}}
+function draw(canvas,s,isFuture=false){let ctx=canvas.getContext("2d"),{unit:u,C}=Cfg(canvas),W=canvas.width,H=canvas.height;ctx.clearRect(0,0,W,H);const target=level.target,h=isFuture?target.hero:s.hero,e=isFuture?target.echo:s.echo,isSame=E.same(h,e);
+ const powers=isFuture?Object.fromEntries(Object.entries(level.plates).map(([tag,type])=>[tag,target.powered?.[tag]??(type==="body"?E.tile(level,h)===tag:type==="shadow"?E.tile(level,e)===tag:false)])):s.powered,doors=isFuture?target.doors:s.doors;
+ // A single dark, continuous environment for walls; only actual walkable tiles
+ // receive a floor grid. All original coordinates/boundaries remain in the canvas.
+ const [firstX,firstY]=C({x:0,y:0});ctx.fillStyle="#14272c";rr(ctx,firstX-u/2,firstY-u/2,level.width*u,level.height*u,u*.105);ctx.fill();
+ for(let y=0;y<level.height;y++)for(let x=0;x<level.width;x++){
+  const tag=level.map[y][x];if(tag==="#")continue;
+  const [cx,cy]=C({x,y}),g=u*.026,xx=cx-u/2+g,yy=cy-u/2+g,w=u-2*g;
+  ctx.save();rr(ctx,xx,yy,w,w,u*.045);ctx.fillStyle="#536268";ctx.fill();
+  ctx.strokeStyle="#73878b";ctx.lineWidth=u*.016;ctx.stroke();ctx.restore();
+ }
+ function goal(p,c,inner=false){if(!p)return;const[x,y]=C(p);ctx.save();ctx.strokeStyle=c;ctx.lineWidth=u*.06;ctx.setLineDash([u*.105,u*.06]);const k=u*(inner?.36:.448);rr(ctx,x-k,y-k,k*2,k*2,u*.075);ctx.stroke();ctx.restore()}
+ // Draw settled tile icons first. The cable is routed near the lower edge of each cell so labels and pad glyphs remain legible.
+ for(let y=0;y<level.height;y++)for(let x=0;x<level.width;x++){const tag=level.map[y][x],[cx,cy]=C({x,y});if(Object.hasOwn(level.gates,tag))symbol(ctx,cx,cy,u,"gate",{open:doors?.[tag],tag});else if(Object.hasOwn(level.plates,tag))symbol(ctx,cx,cy,u,level.plates[tag],{active:powers[tag],channels:Object.keys(level.gates).filter(k=>level.gates[k].plates.includes(tag)),occupied:powers[tag]&&((level.plates[tag]==="body"&&E.same(h,{x,y}))||(level.plates[tag]==="shadow"&&E.same(e,{x,y})))});else if(Object.hasOwn(level.pads,tag))symbol(ctx,cx,cy,u,"delay",{tag})}
+ if(!isFuture){goal(target.hero,"#ffd06a",E.same(target.hero,target.echo));goal(target.echo,"#86f8e9")}
+ // A target shows only *local* required cable contact on each lit cable pad:
+ // this short in-cell indication intentionally conveys no future route or solution.
+ if(isFuture){
+  const contacts=[];
+  for(let y=0;y<level.height;y++)for(let x=0;x<level.width;x++){
+   const tag=level.map[y][x];if(level.plates[tag]!=="cable"||!powers[tag])continue;
+   contacts.push({tag,x,y});const [cx,cy]=C({x,y});ctx.save();ctx.lineCap="round";ctx.lineWidth=u*.06;
+   ctx.strokeStyle="#765822";ctx.setLineDash([u*.09,u*.06]);ctx.beginPath();ctx.moveTo(cx-u*.12,cy+u*.29);ctx.lineTo(cx+u*.25,cy+u*.29);ctx.stroke();ctx.restore();
+  }
+  canvas.dataset.targetCableContacts=JSON.stringify(contacts);
+ }
+ if(!isFuture){
+  // A light historical trail, not a mechanical chain. The route stays exclusively
+  // on the exact undirected adjacency edges traversed by the historical positions.
+  const pts=s.cable||[],key=p=>p.x+","+p.y,edgeKey=(a,b)=>[a,b].sort().join("|");
+  const coords=p=>{const [x,y]=C(p);return [x+u*.25,y+u*.29]};
+  const nodes=new Map(),edges=new Map();
+  for(const p of pts)if(!nodes.has(key(p)))nodes.set(key(p),{p,neighbors:new Set()});
+  for(let i=1;i<pts.length;i++){
+   const a=pts[i-1],b=pts[i],ka=key(a),kb=key(b);
+   // Repeated stays add no geometric edge. A shared/retraced edge is drawn only once.
+   if(ka===kb||Math.abs(a.x-b.x)+Math.abs(a.y-b.y)!==1)continue;
+   const id=edgeKey(ka,kb);if(!edges.has(id))edges.set(id,[ka,kb]);
+   nodes.get(ka).neighbors.add(kb);nodes.get(kb).neighbors.add(ka);
+  }
+  const isContact=k=>{const p=nodes.get(k).p,tag=E.tile(level,p);return level.plates[tag]==="cable"&&s.powered[tag]};
+  const stop=k=>nodes.get(k).neighbors.size!==2||k===key(h)||k===key(e)||isContact(k);
+  const used=new Set(),chains=[];
+  const walk=(a,b)=>{
+   const path=[a,b];used.add(edgeKey(a,b));let previous=a,here=b;
+   // Maximal nonbranching chains preserve all actual edges; junctions and contact
+   // points stop a chain so the pen reaches the exact shared anchor.
+   while(!stop(here)&&here!==path[0]){
+    const next=[...nodes.get(here).neighbors].find(k=>k!==previous);
+    if(!next||used.has(edgeKey(here,next)))break;
+    used.add(edgeKey(here,next));path.push(next);previous=here;here=next;
+   }
+   chains.push(path);
+  };
+  for(const k of nodes.keys())if(stop(k))for(const n of nodes.get(k).neighbors)if(!used.has(edgeKey(k,n)))walk(k,n);
+  // A closed loop has no endpoint/branch in its component; nevertheless draw every edge once.
+  for(const [a,b] of edges.values())if(!used.has(edgeKey(a,b)))walk(a,b);
+  const drawPath=()=>{
+   ctx.beginPath();
+   for(const chain of chains){
+    const xy=chain.map(k=>coords(nodes.get(k).p));ctx.moveTo(...xy[0]);
+    for(let i=1;i<xy.length;i++){
+     const p=xy[i],a=xy[i-1],b=xy[i+1];
+     if(b&&a[0]!==b[0]&&a[1]!==b[1]&&!stop(chain[i])){
+      // The radius is much smaller than half a tile; smoothing never cuts across another cell.
+      const r=u*.10,ad=Math.hypot(a[0]-p[0],a[1]-p[1]),bd=Math.hypot(b[0]-p[0],b[1]-p[1]);
+      const q=[p[0]+(a[0]-p[0])*r/ad,p[1]+(a[1]-p[1])*r/ad],v=[p[0]+(b[0]-p[0])*r/bd,p[1]+(b[1]-p[1])*r/bd];
+      ctx.lineTo(...q);ctx.quadraticCurveTo(p[0],p[1],v[0],v[1]);
+     }else ctx.lineTo(...p);
+    }
+   }
+   // The avatars sit above the route. Short in-cell joins meet their feet, never
+   // adding a neighboring cell or drawing a direct shortcut between endpoints.
+   if(isSame&&edges.size===0){
+    const [x,y]=C(h);ctx.moveTo(x-u*.135,y+u*.29);ctx.lineTo(x+u*.215,y+u*.29);
+   }else for(const [p,role] of [[h,"hero"],[e,"echo"]]){
+    const [x,y]=C(p),[tx,ty]=coords(p),shift=isSame?(role==="hero"?-.17:.17):0;
+    ctx.moveTo(tx,ty);ctx.quadraticCurveTo(tx-u*.065,ty+u*.025,x+u*(shift+.055),y+u*(isSame?.28:.325));
+   }
+  };
+  ctx.save();ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=u*.048;
+  ctx.setLineDash([u*.13,u*.105]);ctx.strokeStyle="#cbb88b";drawPath();ctx.stroke();
+  // Within a powered, bright cable tile only, recolor exactly the same stroke
+  // for contrast and connect the real incident edge to the existing terminal.
+  for(const [k,node] of nodes)if(isContact(k)){
+   const [cx,cy]=C(node.p),[tx,ty]=coords(node.p);
+   ctx.save();ctx.beginPath();ctx.rect(cx-u*.43,cy-u*.43,u*.86,u*.86);ctx.clip();
+   ctx.strokeStyle="#765822";drawPath();ctx.stroke();
+   ctx.setLineDash([]);ctx.beginPath();
+   for(const n of node.neighbors){const [nx,ny]=coords(nodes.get(n).p);ctx.moveTo(tx,ty);ctx.lineTo(tx+(nx-tx)*.10,ty+(ny-ty)*.10)}
+   ctx.stroke();ctx.restore();
+  }
+  ctx.restore();
+  // Geometry evidence is generated by the same chains actually used to paint.
+  canvas.dataset.trailEdges=JSON.stringify([...edges.values()]);
+  canvas.dataset.trailChains=JSON.stringify(chains);
+ }
+ if(isSame){const[x,y]=C(h);actor(ctx,x-u*.17,y,u*.77,false);actor(ctx,x+u*.17,y,u*.77,true)}else{let[x,y]=C(e);actor(ctx,x,y,u,true);[x,y]=C(h);actor(ctx,x,y,u,false)}
+ if(isFuture){canvas.dataset.hero=JSON.stringify(h);canvas.dataset.echo=JSON.stringify(e);canvas.dataset.powered=JSON.stringify(powers);canvas.dataset.doors=JSON.stringify(doors)}else{canvas.dataset.cable=JSON.stringify(s.cable);canvas.dataset.powered=JSON.stringify(s.powered);canvas.dataset.doors=JSON.stringify(s.doors)}
+}
+function iconDraw(){for(const icon of document.querySelectorAll(".icon")){let ctx=icon.getContext("2d"),u=icon.width,type=icon.dataset.icon;ctx.clearRect(0,0,u,u);
+ if(type==="hero"||type==="echo")actor(ctx,u/2,u/2,u,type==="echo");
+ else if(type==="trail"){ctx.save();ctx.strokeStyle="#cbb88b";ctx.lineWidth=u*.065;ctx.lineCap="round";ctx.setLineDash([u*.15,u*.11]);ctx.beginPath();ctx.moveTo(u*.12,u*.5);ctx.lineTo(u*.88,u*.5);ctx.stroke();ctx.restore()}
+ else symbol(ctx,u/2,u/2,u,type,{tag:type==="delay"?"±":"",legend:true})}}
+function localCheck(c){let t=T(),v=level.target;switch(c.kind){case"hero":return t.heroCheck;case"echo":return t.echoCheck;case"delay":return t.delayCheck(v.delay);case"gate":return t.doorCheck(channelGlyph(c.gate),v.doors[c.gate]);case"powered":return t.powerCheck(t[{body:"bodyPlate",shadow:"shadowPlate",cable:"cablePlate"}[level.plates[c.plate]]],v.powered[c.plate]);case"event":return c.rule.kind==="doorOpened"?t.openEvent(channelGlyph(c.rule.gate)):c.rule.kind==="delayChange"?t.delayEvent:c.rule.kind==="delayIncrease"?t.delayIncrease:c.rule.kind==="delayDecrease"?t.delayDecrease:t.readEvent[c.rule.value]}}
+function setLanguage(next){lang=next;document.documentElement.lang=lang==="zh"?"zh-CN":"en";document.title=T().title;for(const n of document.querySelectorAll("[data-i18n]"))n.textContent=T()[n.dataset.i18n];$("language").textContent=lang==="zh"?"EN":"中";$("language").setAttribute("aria-label",lang==="zh"?"Switch to English":"切换为中文");for(const b of document.querySelectorAll("button[data-action]"))b.setAttribute("aria-label",T().direction[b.dataset.action]);board.setAttribute("aria-label",T().names[levelIndex]);future.setAttribute("aria-label",T().archive);targetBoard.setAttribute("aria-label",T().archive);$("help-content").innerHTML=T().rules.map(([h,p])=>'<article><h3>'+h+'</h3><p>'+p+'</p></article>').join("");iconDraw();if(state)render()}
+function tabs(){return LEVELS.map((l,i)=>'<button data-level="'+i+'"><b>'+(i+1)+'</b><span>'+T().tabs[i]+'</span></button>').join("")}
+function stopFeedback(){cancelAnimationFrame(frame);frame=0;board.dataset.feedbackActive="false"}
+function feedbackEvents(last){
+ if(!last)return[];const out=[];
+ for(let y=0;y<level.height;y++)for(let x=0;x<level.width;x++){
+  const tag=level.map[y][x];
+  if(Object.hasOwn(level.plates,tag)&&last.poweredBefore[tag]!==last.poweredAfter[tag])out.push({x,y,kind:"plate",on:last.poweredAfter[tag]});
+  if(Object.hasOwn(level.gates,tag)&&last.doorsBefore[tag]!==last.doorsAfter[tag])out.push({x,y,kind:"gate",on:last.doorsAfter[tag]});
+ }
+ for(const e of last.entrants)out.push({...e.position,kind:"switch",delta:e.delta});
+ return out;
+}
+function animateFeedback(last){
+ const events=feedbackEvents(last);board.dataset.feedbackEvents=JSON.stringify(events);stopFeedback();
+ if(!events.length||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const expected=state,started=performance.now(),duration=180;board.dataset.feedbackActive="true";
+ const tick=now=>{
+  if(state!==expected){stopFeedback();return}
+  const p=Math.min(1,(now-started)/duration);draw(board,state);
+  if(p>=1){stopFeedback();return}
+  const ctx=board.getContext("2d"),{unit:u,C}=Cfg(board);ctx.save();
+  ctx.lineCap="round";ctx.lineJoin="round";ctx.globalAlpha=.72*(1-p);ctx.lineWidth=u*.035;
+  for(const event of events){
+   const [x,y]=C(event);ctx.strokeStyle=event.kind==="switch"?(event.delta>0?"#e8b8ff":"#9fd1ff"):event.on?"#f7e3a3":"#ffb9a0";
+   // Thin moving outline, canonical state already drawn; does not cover controls or change gameplay.
+   const r=u*(.39+.075*p);rr(ctx,x-r,y-r,r*2,r*2,u*.07);ctx.stroke();
+   if(event.kind==="gate"){
+    const travel=u*.10*p;ctx.beginPath();
+    for(const side of [-1,1]){const xx=x+side*(u*.30+(event.on?travel:-travel));ctx.moveTo(xx,y-u*.16);ctx.lineTo(xx,y+u*.16)}
+    ctx.stroke();
+   }
+  }
+  ctx.restore();frame=requestAnimationFrame(tick);
+ };
+ frame=requestAnimationFrame(tick);
+}
+function load(i,reset=false){
+ if(state&&i===levelIndex&&!reset)return;
+ stopFeedback();board.dataset.feedbackEvents="[]";
+ if(state)sessions.set(levelIndex,{level,state,stack});
+ levelIndex=i;
+ const saved=!reset&&sessions.get(i);
+ if(saved){level=saved.level;state=saved.state;stack=saved.stack}
+ else{level=E.parse(LEVELS[i]);state=E.initial(level);stack=[];sessions.set(i,{level,state,stack});if(reset)completed.delete(i)}
+ board.width=1000;board.height=Math.round(1000*level.height/level.width+16);future.width=1000;future.height=Math.round(1000*level.height/level.width+16);targetBoard.width=future.width;targetBoard.height=future.height;render()
+}
+function render(){stopFeedback();const t=T(),checks=O.checks(state,level.target),won=O.won(state,level.target);if(won)completed.add(levelIndex);else completed.delete(levelIndex);
+for(const b of document.querySelectorAll("[data-level]")){let i=+b.dataset.level;b.classList.toggle("active",i===levelIndex);b.classList.toggle("completed",completed.has(i));b.setAttribute("aria-pressed",String(i===levelIndex));b.querySelector("b").textContent=completed.has(i)?"✓":i+1;b.querySelector("span").textContent=t.tabs[i]}
+$("chapter").textContent=t.names[levelIndex];$("desc").textContent=t.descs[levelIndex];$("turn").textContent=String(state.turn).padStart(2,"0");$("maxturn").textContent=t.steps;$("delay-label").textContent=(state.last&&state.last.delayAfter!==state.last.usedDelay?t.nextDelay(state.delay):t.delay(state.delay));board.setAttribute("aria-label",t.names[levelIndex]);$("goal-overview").textContent=t.overviews[levelIndex];$("target-delay").textContent=level.target.delay===undefined?"":t.delay(level.target.delay);$("goal-count").textContent=t.matched(checks.filter(c=>c.ok).length,checks.length);$("archive-summary").textContent=t.par(level.target.par);$("future-summary").textContent=t.future+(Object.keys(level.plates).some(k=>level.plates[k]==="cable"&&level.target.powered?.[k])?" "+t.targetCableNote:"");
+const markup=checks.map(c=>'<div class="check '+(c.ok?"ok":"")+'"><i>'+(c.ok?"✓":"")+'</i><span>'+localCheck(c)+'</span></div>').join(""); $("checks").innerHTML=markup;
+const last=state.last;const messages=[];if(last?.heroBlocked)messages.push(t.blocked);if(last?.entrants.length)messages.push(t.switchSummary(last));$("notice").textContent=messages.join(" · ");$("read-label").textContent=last?t.read(last.read):t.readStart;
+$("history").innerHTML=state.positions.map((p,i)=>'<div class="cmd '+(i===(last?.read??0)?"read":"")+'"><small>'+t.position(i)+'</small><b>'+t.coord(p)+'</b></div>').slice(-28).join("");$("log").textContent=Object.keys(state.doors).map(k=>t.gateLog(channelGlyph(k),state.doors[k])).join(" · ");$("undo").disabled=!stack.length;for(const b of document.querySelectorAll("button[data-action]"))b.disabled=won;
+draw(board,state);draw(future,state,true);draw(targetBoard,state,true);
+ const out=$("result");out.hidden=!won;$("play-controls").hidden=won;
+ if(won){out.innerHTML='<div class="win-copy"><h2>'+t.success+'</h2><p>'+t.winDesc+(O.withinPar(state,level.target)?" "+t.star:"")+'</p></div><div class="win-actions"><button id="terminal-back">'+t.undoStep+'</button><button id="terminal-history">'+t.history+'</button>'+(levelIndex<LEVELS.length-1?'<button id="terminal-replay">'+t.again+'</button>':"")+'<button id="terminal-next">'+(levelIndex<LEVELS.length-1?t.next:t.again)+'</button></div>';
+ $("terminal-back").onclick=undo;$("terminal-history").onclick=()=>openSheet("timeline");if($("terminal-replay"))$("terminal-replay").onclick=()=>load(levelIndex,true);$("terminal-next").onclick=()=>levelIndex<LEVELS.length-1?load(levelIndex+1):load(levelIndex,true)
+ }
+window.__CAUSAL_STATE__=()=>JSON.parse(JSON.stringify(state))}
+function openSheet(which){closeSheet();sheet=which;const panel=$(which+"-panel");panel.hidden=false;panel.scrollTop=0;$("sheet-shade").hidden=false;panel.querySelector(".sheet-close").focus({preventScroll:true})}
+function closeSheet(){if(sheet){$(sheet+"-panel").hidden=true;sheet=null}$("sheet-shade").hidden=true}
+function act(a){if(O.won(state,level.target))return;stack.push(state);state=E.step(level,state,a);render();animateFeedback(state.last);const b=document.querySelector('button[data-action="'+a+'"]');b?.classList.add("pressed");setTimeout(()=>b?.classList.remove("pressed"),100)}
+function undo(){if(stack.length){state=stack.pop();board.dataset.feedbackEvents="[]";render()}}
+$("chapters").innerHTML=tabs();for(const b of document.querySelectorAll("[data-level]"))b.onclick=()=>load(+b.dataset.level);for(const b of document.querySelectorAll("button[data-action]"))b.onclick=()=>act(b.dataset.action);$("undo").onclick=undo;$("reset").onclick=()=>load(levelIndex,true);$("language").onclick=()=>setLanguage(lang==="zh"?"en":"zh");$("help").onclick=()=>openSheet("help");$("show-archive").onclick=()=>openSheet("archive");targetBoard.addEventListener("click",()=>openSheet("archive"));$("show-history").onclick=()=>openSheet("timeline");$("sheet-shade").onclick=closeSheet;for(const b of document.querySelectorAll("[data-close-sheet]"))b.onclick=closeSheet;document.addEventListener("keydown",e=>{if(sheet){if(e.key==="Escape")closeSheet();return}if(e.repeat)return;let a={ArrowUp:"U",ArrowDown:"D",ArrowLeft:"L",ArrowRight:"R",w:"U",s:"D",a:"L",d:"R"," ":"W"}[e.key];if(a){e.preventDefault();act(a)}else if(e.key.toLowerCase()==="z"){e.preventDefault();undo()}else if(e.key.toLowerCase()==="r"){e.preventDefault();load(levelIndex,true)}})
+let down=null;board.addEventListener("pointerdown",e=>{down=[e.clientX,e.clientY];board.setPointerCapture(e.pointerId)});board.addEventListener("pointerup",e=>{if(!down)return;let dx=e.clientX-down[0],dy=e.clientY-down[1];down=null;if(Math.max(Math.abs(dx),Math.abs(dy))>=16)act(Math.abs(dx)>Math.abs(dy)?(dx>0?"R":"L"):(dy>0?"D":"U"))});board.addEventListener("pointercancel",()=>down=null);
+setLanguage(lang);load(0);
+})();
+</script></body></html>
