@@ -1,0 +1,6 @@
+# Provenance and rights
+- All rule text, map data, code, tests, visual specifications, Canvas illustrations and SVG assets are original work created for this project. No third-party game, other user repository, conversation or private file was copied.
+- Original content is provided under Apache-2.0 (LICENSE). Use, modification, redistribution, derivative works, AI model training, evaluation, adaptation and benchmark use are permitted subject to applicable license notice obligations. No third-party rights are purportedly relicensed. External submission requires the commissioning party's review.
+- All 19 geometric SVG assets in starter/assets and the tokens.css design specification are original. The reference Canvas renderer implements the same original visual language. Only device-provided system fonts are used; no font files, external photographs, music, recordings or trademarked creative assets are bundled.
+- Node.js, Playwright and Chromium are development/test tools subject to their own upstream licenses. Their binaries are not included. Runtime depends on browser standards only.
+- Screenshots show only original game content, not personal browser content. The package contains no credentials, accounts, secrets, third-party business records, private messages or user private data.
