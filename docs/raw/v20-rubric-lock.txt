@@ -1,0 +1,6 @@
+Locked V20 rubric before any blind candidate contents/results received.
+UTC lock timestamp: 2026-12-30T04:32:38Z
+7d92d86cc84209703401a0251768d885ab2f928215cc6d803fed97b94583709b  docs/acceptance-rubric.json
+PASS complete score, pending review despite 80, partial hard gate, all-fail zero, manual cap, CLI argument bounds and report.
+PASS V20 layered decision: core-only 72 FAIL; exact 80 PASS; 95 with core half-credit FAIL; missing manual/setup INCOMPLETE; 100 PASS.
+All V19 criteria weights, assertions, source/HTML/starter unchanged; quality gate split only.

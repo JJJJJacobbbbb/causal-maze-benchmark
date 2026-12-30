@@ -1,0 +1,433 @@
+shadow {
+  normal: {
+    reachable: true,
+    path: 'RRDRRURR',
+    expanded: 848,
+    unique: 868,
+    exhaustive: false,
+    maxDepth: 28,
+    elapsedMs: 17.1
+  },
+  shadow: {
+    reachable: false,
+    path: undefined,
+    expanded: 840,
+    unique: 840,
+    exhaustive: true,
+    maxDepth: 28,
+    elapsedMs: 17
+  },
+  cable: {
+    reachable: true,
+    path: 'RRDRRURR',
+    expanded: 848,
+    unique: 868,
+    exhaustive: false,
+    maxDepth: 28,
+    elapsedMs: 19.2
+  },
+  endpointOnly: {
+    reachable: true,
+    path: 'RRDRRURR',
+    expanded: 848,
+    unique: 868,
+    exhaustive: false,
+    maxDepth: 28,
+    elapsedMs: 16.24
+  },
+  delay: {
+    reachable: true,
+    path: 'RRDRRURR',
+    expanded: 848,
+    unique: 868,
+    exhaustive: false,
+    maxDepth: 28,
+    elapsedMs: 10.55
+  },
+  plus: {
+    reachable: true,
+    path: 'RRDRRURR',
+    expanded: 848,
+    unique: 868,
+    exhaustive: false,
+    maxDepth: 28,
+    elapsedMs: 10.43
+  },
+  minus: {
+    reachable: true,
+    path: 'RRDRRURR',
+    expanded: 848,
+    unique: 868,
+    exhaustive: false,
+    maxDepth: 28,
+    elapsedMs: 11.29
+  },
+  gate: {
+    reachable: false,
+    path: undefined,
+    expanded: 840,
+    unique: 840,
+    exhaustive: true,
+    maxDepth: 28,
+    elapsedMs: 10.67
+  }
+}
+alternate { path: 'DRRWWURR', won: true, moves: 8, withinPar: true }
+slower { path: 'WWWRRDRRURR', won: true, moves: 11, withinPar: false }
+cable {
+  normal: {
+    reachable: true,
+    path: 'RDDRURR',
+    expanded: 1698,
+    unique: 2294,
+    exhaustive: false,
+    maxDepth: 28,
+    elapsedMs: 28.11
+  },
+  shadow: {
+    reachable: true,
+    path: 'RDDRURR',
+    expanded: 1698,
+    unique: 2294,
+    exhaustive: false,
+    maxDepth: 28,
+    elapsedMs: 27.02
+  },
+  cable: {
+    reachable: false,
+    path: undefined,
+    expanded: 1881,
+    unique: 1881,
+    exhaustive: true,
+    maxDepth: 28,
+    elapsedMs: 24.21
+  },
+  endpointOnly: {
+    reachable: false,
+    path: undefined,
+    expanded: 4228,
+    unique: 4228,
+    exhaustive: true,
+    maxDepth: 28,
+    elapsedMs: 66.13
+  },
+  delay: {
+    reachable: true,
+    path: 'RDDRURR',
+    expanded: 1698,
+    unique: 2294,
+    exhaustive: false,
+    maxDepth: 28,
+    elapsedMs: 24.73
+  },
+  plus: {
+    reachable: true,
+    path: 'RDDRURR',
+    expanded: 1698,
+    unique: 2294,
+    exhaustive: false,
+    maxDepth: 28,
+    elapsedMs: 26.18
+  },
+  minus: {
+    reachable: true,
+    path: 'RDDRURR',
+    expanded: 1698,
+    unique: 2294,
+    exhaustive: false,
+    maxDepth: 28,
+    elapsedMs: 22.92
+  },
+  gate: {
+    reachable: false,
+    path: undefined,
+    expanded: 1881,
+    unique: 1881,
+    exhaustive: true,
+    maxDepth: 28,
+    elapsedMs: 25.13
+  }
+}
+alternate { path: 'DDRURRR', won: true, moves: 7, withinPar: true }
+slower { path: 'WWWRDDRURR', won: true, moves: 10, withinPar: false }
+network {
+  normal: {
+    reachable: true,
+    path: 'RRRDRURRR',
+    expanded: 1041,
+    unique: 1426,
+    exhaustive: false,
+    maxDepth: 28,
+    elapsedMs: 29.13
+  },
+  shadow: {
+    reachable: false,
+    path: undefined,
+    expanded: 2017,
+    unique: 2017,
+    exhaustive: true,
+    maxDepth: 28,
+    elapsedMs: 37.62
+  },
+  cable: {
+    reachable: false,
+    path: undefined,
+    expanded: 2017,
+    unique: 2017,
+    exhaustive: true,
+    maxDepth: 28,
+    elapsedMs: 35.47
+  },
+  endpointOnly: {
+    reachable: false,
+    path: undefined,
+    expanded: 2550,
+    unique: 2550,
+    exhaustive: true,
+    maxDepth: 28,
+    elapsedMs: 43.72
+  },
+  delay: {
+    reachable: false,
+    path: undefined,
+    expanded: 855,
+    unique: 855,
+    exhaustive: true,
+    maxDepth: 28,
+    elapsedMs: 14.23
+  },
+  plus: {
+    reachable: false,
+    path: undefined,
+    expanded: 855,
+    unique: 855,
+    exhaustive: true,
+    maxDepth: 28,
+    elapsedMs: 14.11
+  },
+  minus: {
+    reachable: false,
+    path: undefined,
+    expanded: 989,
+    unique: 989,
+    exhaustive: true,
+    maxDepth: 28,
+    elapsedMs: 15.53
+  },
+  gate: {
+    reachable: false,
+    path: undefined,
+    expanded: 2017,
+    unique: 2017,
+    exhaustive: true,
+    maxDepth: 28,
+    elapsedMs: 32.82
+  }
+}
+alternate { path: 'RRDRWURLRRR', won: true, moves: 11, withinPar: false }
+slower { path: 'WWWRRRDRURRR', won: true, moves: 12, withinPar: false }
+relaxed explicit delay removed {
+  plus: {
+    reachable: false,
+    path: undefined,
+    expanded: 855,
+    exhaustive: true,
+    finalDelay: undefined
+  },
+  minus: {
+    reachable: true,
+    path: 'RRRRLRRRR',
+    expanded: 807,
+    exhaustive: false,
+    finalDelay: 4
+  }
+}
+cancellation-free {
+  path: 'RRURDRURRR',
+  won: true,
+  moves: 10,
+  oppositeCancellation: false
+}
+projection sweep (no explicit delay target) [
+  {
+    rows: [ '#H++abAcB#', '###.-#####' ],
+    init: 1,
+    normalStates: 2622,
+    plusDisabled: 855,
+    minusDisabled: 989,
+    normalProjections: 93,
+    minusExclusive: 0,
+    dualExclusive: 0
+  },
+  {
+    rows: [ '#H++abAcB#', '###.-#####' ],
+    init: 2,
+    normalStates: 2584,
+    plusDisabled: 1407,
+    minusDisabled: 951,
+    normalProjections: 93,
+    minusExclusive: 0,
+    dualExclusive: 0
+  },
+  {
+    rows: [ '#H++abAcB#', '###d-#####' ],
+    init: 1,
+    normalStates: 2418,
+    plusDisabled: 808,
+    minusDisabled: 934,
+    normalProjections: 110,
+    minusExclusive: 0,
+    dualExclusive: 0
+  },
+  {
+    rows: [ '#H++abAcB#', '###d-#####' ],
+    init: 2,
+    normalStates: 2380,
+    plusDisabled: 1312,
+    minusDisabled: 896,
+    normalProjections: 110,
+    minusExclusive: 0,
+    dualExclusive: 0
+  },
+  {
+    rows: [ '#H++baAcB#', '###.-#####' ],
+    init: 1,
+    normalStates: 2412,
+    plusDisabled: 729,
+    minusDisabled: 958,
+    normalProjections: 103,
+    minusExclusive: 0,
+    dualExclusive: 0
+  },
+  {
+    rows: [ '#H++baAcB#', '###.-#####' ],
+    init: 2,
+    normalStates: 2374,
+    plusDisabled: 1271,
+    minusDisabled: 920,
+    normalProjections: 103,
+    minusExclusive: 0,
+    dualExclusive: 0
+  },
+  {
+    rows: [ '#H++aAbBc#', '###.-#...#' ],
+    init: 1,
+    normalStates: 1499,
+    plusDisabled: 578,
+    minusDisabled: 632,
+    normalProjections: 36,
+    minusExclusive: 0,
+    dualExclusive: 0
+  },
+  {
+    rows: [ '#H++aAbBc#', '###.-#...#' ],
+    init: 2,
+    normalStates: 1462,
+    plusDisabled: 911,
+    minusDisabled: 595,
+    normalProjections: 36,
+    minusExclusive: 0,
+    dualExclusive: 0
+  },
+  {
+    rows: [ '#H+aAbBc.#', '##+-#....#' ],
+    init: 1,
+    normalStates: 1370,
+    plusDisabled: 488,
+    minusDisabled: 664,
+    normalProjections: 25,
+    minusExclusive: 0,
+    dualExclusive: 0
+  },
+  {
+    rows: [ '#H+aAbBc.#', '##+-#....#' ],
+    init: 2,
+    normalStates: 1344,
+    plusDisabled: 728,
+    minusDisabled: 520,
+    normalProjections: 25,
+    minusExclusive: 0,
+    dualExclusive: 0
+  },
+  {
+    rows: [ '#H+..A.cB#', '##-ab#...#' ],
+    init: 1,
+    normalStates: 6170,
+    plusDisabled: 975,
+    minusDisabled: 3514,
+    normalProjections: 153,
+    minusExclusive: 0,
+    dualExclusive: 0
+  },
+  {
+    rows: [ '#H+..A.cB#', '##-ab#...#' ],
+    init: 2,
+    normalStates: 6111,
+    plusDisabled: 2404,
+    minusDisabled: 1942,
+    normalProjections: 153,
+    minusExclusive: 0,
+    dualExclusive: 0
+  },
+  {
+    rows: [ '#H+..A.cB#', '#..-ab#..#' ],
+    init: 1,
+    normalStates: 7720,
+    plusDisabled: 2044,
+    minusDisabled: 5902,
+    normalProjections: 165,
+    minusExclusive: 0,
+    dualExclusive: 0
+  },
+  {
+    rows: [ '#H+..A.cB#', '#..-ab#..#' ],
+    init: 2,
+    normalStates: 7720,
+    plusDisabled: 3370,
+    minusDisabled: 4022,
+    normalProjections: 165,
+    minusExclusive: 0,
+    dualExclusive: 0
+  },
+  {
+    rows: [ '#H+abA.cB#', '##.-##...#' ],
+    init: 1,
+    normalStates: 5341,
+    plusDisabled: 1445,
+    minusDisabled: 2860,
+    normalProjections: 121,
+    minusExclusive: 0,
+    dualExclusive: 0
+  },
+  {
+    rows: [ '#H+abA.cB#', '##.-##...#' ],
+    init: 2,
+    normalStates: 5311,
+    plusDisabled: 2584,
+    minusDisabled: 1584,
+    normalProjections: 121,
+    minusExclusive: 0,
+    dualExclusive: 0
+  },
+  {
+    rows: [ '#H+b.aAcB#', '###.-#####' ],
+    init: 1,
+    normalStates: 2566,
+    plusDisabled: 729,
+    minusDisabled: 1485,
+    normalProjections: 92,
+    minusExclusive: 0,
+    dualExclusive: 0
+  },
+  {
+    rows: [ '#H+b.aAcB#', '###.-#####' ],
+    init: 2,
+    normalStates: 2542,
+    plusDisabled: 1165,
+    minusDisabled: 869,
+    normalProjections: 92,
+    minusExclusive: 0,
+    dualExclusive: 0
+  }
+]
+Peak RSS 299668 KiB

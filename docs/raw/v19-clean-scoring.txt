@@ -1,0 +1,1 @@
+PASS complete score, pending review despite 80, partial hard gate, all-fail zero, manual cap, CLI argument bounds and report.

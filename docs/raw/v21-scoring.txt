@@ -1,0 +1,2 @@
+PASS complete score, pending review despite 80, partial hard gate, all-fail zero, manual cap, CLI argument bounds and report.
+PASS V20 layered decision: core-only 72 FAIL; exact 80 PASS; 95 with core half-credit FAIL; missing manual/setup INCOMPLETE; 100 PASS.

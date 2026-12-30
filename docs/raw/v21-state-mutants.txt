@@ -1,0 +1,385 @@
+{
+  "referencePass": true,
+  "seed": 12648430,
+  "count": 2,
+  "referenceChecks": 134,
+  "mutants": [
+    {
+      "id": "blocked_move_not_consumed",
+      "expectedGroup": "R02",
+      "rejected": true,
+      "failures": [
+        {
+          "group": "R02",
+          "checks": [
+            "body wall, repeat Wait, reverse",
+            "old gate when shadow powers it",
+            "shadow follows closed gate history",
+            "shadow-only vs body and cable",
+            "any gate settlement",
+            "all gate settlement",
+            "stationary switch and blocked input",
+            "seeded map 0",
+            "seeded map 1"
+          ]
+        },
+        {
+          "group": "R03",
+          "checks": [
+            "body wall, repeat Wait, reverse",
+            "old gate when shadow powers it",
+            "shadow follows closed gate history",
+            "shadow-only vs body and cable",
+            "any gate settlement",
+            "all gate settlement",
+            "stationary switch and blocked input",
+            "seeded map 0",
+            "seeded map 1"
+          ]
+        },
+        {
+          "group": "R04",
+          "checks": [
+            "body wall, repeat Wait, reverse",
+            "old gate when shadow powers it",
+            "shadow follows closed gate history",
+            "shadow-only vs body and cable",
+            "any gate settlement",
+            "stationary switch and blocked input",
+            "seeded map 0",
+            "seeded map 1"
+          ]
+        },
+        {
+          "group": "R05",
+          "checks": [
+            "body wall, repeat Wait, reverse",
+            "stationary switch and blocked input",
+            "seeded map 0",
+            "seeded map 1"
+          ]
+        },
+        {
+          "group": "R06",
+          "checks": [
+            "fixed level 3 valid alternate/longer RRURDRURRR",
+            "effective generic event predicates incl cancellation and saturation",
+            "seeded map 0 arbitrary supplied target",
+            "seeded map 1 arbitrary supplied target"
+          ]
+        },
+        {
+          "group": "R07",
+          "checks": [
+            "body wall, repeat Wait, reverse",
+            "old gate when shadow powers it",
+            "shadow follows closed gate history",
+            "shadow-only vs body and cable",
+            "any gate settlement",
+            "all gate settlement",
+            "stationary switch and blocked input",
+            "seeded map 0",
+            "seeded map 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shadow_uses_current_endpoint",
+      "expectedGroup": "R03",
+      "rejected": true,
+      "failures": [
+        {
+          "group": "R03",
+          "checks": [
+            "body wall, repeat Wait, reverse",
+            "old gate when shadow powers it",
+            "shadow follows closed gate history",
+            "cable endpoints overlap and repeats",
+            "body-only vs shadow and cable",
+            "shadow-only vs body and cable",
+            "any gate settlement",
+            "all gate settlement",
+            "same cell deduplicated",
+            "two plus and upper saturation",
+            "two minus and lower saturation",
+            "opposite signs same beat upper boundary",
+            "opposite signs same beat lower boundary",
+            "opposite signs inverted role order",
+            "stationary switch and blocked input",
+            "switch leave/reentry",
+            "skipped switch is not entered",
+            "fixed shadow natural route",
+            "fixed cable interior junction",
+            "fixed network plus-minus natural path",
+            "seeded map 0",
+            "seeded map 1"
+          ]
+        },
+        {
+          "group": "R04",
+          "checks": [
+            "body wall, repeat Wait, reverse",
+            "old gate when shadow powers it",
+            "shadow follows closed gate history",
+            "cable endpoints overlap and repeats",
+            "body-only vs shadow and cable",
+            "shadow-only vs body and cable",
+            "any gate settlement",
+            "all gate settlement",
+            "same cell deduplicated",
+            "two plus and upper saturation",
+            "two minus and lower saturation",
+            "opposite signs same beat upper boundary",
+            "opposite signs same beat lower boundary",
+            "opposite signs inverted role order",
+            "stationary switch and blocked input",
+            "switch leave/reentry",
+            "skipped switch is not entered",
+            "fixed shadow natural route",
+            "fixed cable interior junction",
+            "fixed network plus-minus natural path",
+            "seeded map 0",
+            "seeded map 1"
+          ]
+        },
+        {
+          "group": "R05",
+          "checks": [
+            "same cell deduplicated",
+            "two plus and upper saturation",
+            "two minus and lower saturation",
+            "opposite signs same beat lower boundary",
+            "opposite signs inverted role order",
+            "stationary switch and blocked input",
+            "switch leave/reentry",
+            "skipped switch is not entered",
+            "fixed network plus-minus natural path",
+            "seeded map 0",
+            "seeded map 1"
+          ]
+        },
+        {
+          "group": "R06",
+          "checks": [
+            "fixed level 1 valid alternate/longer DRRWWURR",
+            "fixed level 1 valid alternate/longer RRDWWURR",
+            "fixed level 1 valid alternate/longer WWWDRRWWURR",
+            "fixed level 2 valid alternate/longer RDDRURR",
+            "fixed level 2 valid alternate/longer DDRURRR",
+            "fixed level 2 valid alternate/longer WWWRDDRURR",
+            "fixed level 3 valid alternate/longer RRRDWURRR",
+            "fixed level 3 valid alternate/longer RRDRWURLRRR",
+            "fixed level 3 valid alternate/longer RRURDRURRR",
+            "fixed level 3 valid alternate/longer WWWRRRDWURRR",
+            "effective generic event predicates incl cancellation and saturation",
+            "seeded map 0 arbitrary supplied target"
+          ]
+        },
+        {
+          "group": "R07",
+          "checks": [
+            "body wall, repeat Wait, reverse",
+            "old gate when shadow powers it",
+            "shadow follows closed gate history",
+            "cable endpoints overlap and repeats",
+            "body-only vs shadow and cable",
+            "shadow-only vs body and cable",
+            "any gate settlement",
+            "all gate settlement",
+            "same cell deduplicated",
+            "two plus and upper saturation",
+            "two minus and lower saturation",
+            "opposite signs same beat upper boundary",
+            "opposite signs same beat lower boundary",
+            "opposite signs inverted role order",
+            "stationary switch and blocked input",
+            "switch leave/reentry",
+            "skipped switch is not entered",
+            "fixed shadow natural route",
+            "fixed cable interior junction",
+            "fixed network plus-minus natural path",
+            "seeded map 0",
+            "seeded map 1",
+            "complete snapshot, undo branch and deterministic replay"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cable_endpoint_only",
+      "expectedGroup": "R04",
+      "rejected": true,
+      "failures": [
+        {
+          "group": "R04",
+          "checks": [
+            "body wall, repeat Wait, reverse",
+            "shadow follows closed gate history",
+            "body-only vs shadow and cable",
+            "shadow-only vs body and cable",
+            "any gate settlement",
+            "same cell deduplicated",
+            "two plus and upper saturation",
+            "two minus and lower saturation",
+            "opposite signs same beat upper boundary",
+            "opposite signs same beat lower boundary",
+            "opposite signs inverted role order",
+            "stationary switch and blocked input",
+            "switch leave/reentry",
+            "skipped switch is not entered",
+            "fixed shadow natural route",
+            "fixed cable interior junction",
+            "fixed network plus-minus natural path",
+            "seeded map 0",
+            "seeded map 1"
+          ]
+        },
+        {
+          "group": "R07",
+          "checks": [
+            "complete snapshot, undo branch and deterministic replay"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sequential_clamp_instead_of_sum",
+      "expectedGroup": "R05",
+      "rejected": true,
+      "failures": [
+        {
+          "group": "R03",
+          "checks": [
+            "opposite signs same beat upper boundary",
+            "opposite signs same beat lower boundary"
+          ]
+        },
+        {
+          "group": "R04",
+          "checks": [
+            "opposite signs same beat upper boundary",
+            "opposite signs same beat lower boundary"
+          ]
+        },
+        {
+          "group": "R05",
+          "checks": [
+            "opposite signs same beat upper boundary",
+            "opposite signs same beat lower boundary"
+          ]
+        },
+        {
+          "group": "R06",
+          "checks": [
+            "effective generic event predicates incl cancellation and saturation"
+          ]
+        },
+        {
+          "group": "R07",
+          "checks": [
+            "opposite signs same beat upper boundary",
+            "opposite signs same beat lower boundary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "win_checks_body_only",
+      "expectedGroup": "R06",
+      "rejected": true,
+      "failures": [
+        {
+          "group": "R06",
+          "checks": [
+            "generic objectives include all and only specified predicates",
+            "effective generic event predicates incl cancellation and saturation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "par_is_deadline",
+      "expectedGroup": "R06",
+      "rejected": true,
+      "failures": [
+        {
+          "group": "R06",
+          "checks": [
+            "fixed level 1 valid alternate/longer WWWDRRWWURR",
+            "fixed level 2 valid alternate/longer WWWRDDRURR",
+            "fixed level 3 valid alternate/longer RRDRWURLRRR",
+            "fixed level 3 valid alternate/longer RRURDRURRR",
+            "fixed level 3 valid alternate/longer WWWRRRDWURRR",
+            "generic objectives include all and only specified predicates",
+            "seeded map 0 arbitrary supplied target",
+            "seeded map 1 arbitrary supplied target"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mutated_undo_snapshot",
+      "expectedGroup": "R07",
+      "rejected": true,
+      "failures": [
+        {
+          "group": "R02",
+          "checks": [
+            "body wall, repeat Wait, reverse",
+            "old gate when shadow powers it",
+            "shadow follows closed gate history",
+            "cable endpoints overlap and repeats",
+            "body-only vs shadow and cable",
+            "shadow-only vs body and cable",
+            "any gate settlement",
+            "all gate settlement",
+            "same cell deduplicated",
+            "two plus and upper saturation",
+            "two minus and lower saturation",
+            "opposite signs same beat upper boundary",
+            "opposite signs same beat lower boundary",
+            "opposite signs inverted role order",
+            "stationary switch and blocked input",
+            "switch leave/reentry",
+            "skipped switch is not entered",
+            "fixed shadow natural route",
+            "fixed cable interior junction",
+            "fixed network plus-minus natural path",
+            "seeded map 0",
+            "seeded map 1"
+          ]
+        },
+        {
+          "group": "R07",
+          "checks": [
+            "body wall, repeat Wait, reverse",
+            "old gate when shadow powers it",
+            "shadow follows closed gate history",
+            "cable endpoints overlap and repeats",
+            "body-only vs shadow and cable",
+            "shadow-only vs body and cable",
+            "any gate settlement",
+            "all gate settlement",
+            "same cell deduplicated",
+            "two plus and upper saturation",
+            "two minus and lower saturation",
+            "opposite signs same beat upper boundary",
+            "opposite signs same beat lower boundary",
+            "opposite signs inverted role order",
+            "stationary switch and blocked input",
+            "switch leave/reentry",
+            "skipped switch is not entered",
+            "fixed shadow natural route",
+            "fixed cable interior junction",
+            "fixed network plus-minus natural path",
+            "seeded map 0",
+            "seeded map 1",
+            "complete snapshot, undo branch and deterministic replay"
+          ]
+        }
+      ]
+    }
+  ]
+}
+PASS deliberate mutations rejected 7

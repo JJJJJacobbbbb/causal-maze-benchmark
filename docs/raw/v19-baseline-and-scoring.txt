@@ -1,0 +1,48 @@
+V19 restored baseline tree 9b3575dffcc6c46b6827dd750e5ccd310167b93b
+v24.24.0
+cd6e9b4c208b7ea998e272e564b5c1706c5a6801
+9b3575dffcc6c46b6827dd750e5ccd310167b93b
+c9d1360092c39a947a6da60e1bbef87fb931172e23daea6d16f9cf7f3fd2baf7  src/engine.js
+bc441bd5763c333ef984176ee3b4d44fcb89c82f9dc2ddcce9aace9ca6d17862  src/objectives.js
+5f93c083710048e4d025603e39ea59a09682aff2c753ed885d91fa8df4502252  src/levels.js
+89d6770e05ea215f5c0bb230b051dc3a48ad46f71fade26f0372792e8a83031d  dist/Causal-Maze.html
+89d6770e05ea215f5c0bb230b051dc3a48ad46f71fade26f0372792e8a83031d  dist/因果迷宫.html
+PASS byte-identical reference source/dist/starter visuals
+PASS complete score, pending review despite 80, partial hard gate, all-fail zero, manual cap, CLI argument bounds and report.
+PASS shared starting cell and position zero
+PASS body moves while shadow reads clamped historical coordinates
+PASS wall and closed gate append stationary positions without mutating input
+PASS wait appends same coordinate and advances clock
+PASS cable is chronological positions from read index inclusive
+PASS cable interior powers plate when neither endpoint stands there
+PASS cable endpoints count even on overlap; repeated cells do not double count
+PASS body-only plate ignores cable and shadow
+PASS shadow-only plate ignores body and cable
+PASS movement tests prior doors even when shadow opens gate during same beat
+PASS shadow follows closed gate history without collision testing
+PASS all gate requires combined plates and any gate activates with either
+PASS relative switch changes delay next beat only; current cable uses old delay
+PASS standing, waiting and blocking on a clock does not re-trigger
+PASS same physical switch simultaneous entry counts once
+PASS same sign distinct physical switches both count and clamp once at upper limit
+PASS same sign distinct negative switches clamp once at lower limit
+PASS opposing switches cancel independent of which endpoint enters which sign
+PASS opposing switch cancellation at boundary proves summing before clamping
+PASS single entries saturate at min and max but remain logged with effective delta zero
+PASS leaving and revisiting switch triggers anew while cable contact alone cannot
+PASS skip creates a direct multi-cell jump; intermediate switch does not trigger
+PASS single +1 lengthens delay by holding read index, rather than coordinate interpolation
+PASS echo stays put for repeated index or repeated coordinate
+PASS conditional preview exactly equals successive hypothetical waits, including clocks
+PASS undo restored snapshots support independent branch and preview
+PASS unsupported commands, invalid map and bad plate/gate spec rejected
+PASS all three BFS paths attain goals; shortest length matches optional par
+PASS waits beyond par never prevent victory; no arbitrary deadline
+PASS all three levels admit genuinely different legal positional histories
+PASS endpoint-only circuit cannot solve puzzles requiring interior cable contact
+PASS first puzzle's shadow plate and gate are mechanically necessary
+PASS final goal independently checks positions, visible calibrated delay, gates and plate powers; no event checklist
+PASS third puzzle requires both signed changes to attain the full visible calibrated target
+PASS third puzzle's natural route includes simultaneous opposite cancellation and a real next-beat lag contraction
+PASS same-tick cancellation is optional on third puzzle, not an arbitrary win requirement
+36 final rule and objective tests passed

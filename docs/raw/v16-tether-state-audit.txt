@@ -1,0 +1,6 @@
+V16 independent chronological tether state audit (actual Node execution; visual geometry audited separately)
+v24.24.0
+shadow {"states":1868,"waits":1194,"repeated":1628,"backtracks":754,"junctions":0,"maxDegree":2,"examples":{"wait":{"path":"L","c":[{"x":1,"y":1},{"x":1,"y":1}]},"repeat":{"path":"L","c":[{"x":1,"y":1},{"x":1,"y":1}]},"backtrack":{"path":"RL","c":[{"x":1,"y":1},{"x":2,"y":1},{"x":1,"y":1}]}}}
+cable {"states":4228,"waits":2914,"repeated":3942,"backtracks":2288,"junctions":126,"maxDegree":3,"examples":{"wait":{"path":"L","c":[{"x":1,"y":1},{"x":1,"y":1}]},"repeat":{"path":"L","c":[{"x":1,"y":1},{"x":1,"y":1}]},"backtrack":{"path":"RL","c":[{"x":1,"y":1},{"x":2,"y":1},{"x":1,"y":1}]},"junction":{"path":"RRLD","c":[{"x":1,"y":1},{"x":2,"y":1},{"x":3,"y":1},{"x":2,"y":1},{"x":2,"y":2}]}}}
+network {"states":2622,"waits":1690,"repeated":2162,"backtracks":965,"junctions":14,"maxDegree":3,"examples":{"wait":{"path":"D","c":[{"x":1,"y":1},{"x":1,"y":1}]},"repeat":{"path":"D","c":[{"x":1,"y":1},{"x":1,"y":1}]},"backtrack":{"path":"RL","c":[{"x":1,"y":1},{"x":2,"y":1},{"x":1,"y":1}]},"junction":{"path":"RRRLD","c":[{"x":2,"y":1},{"x":3,"y":1},{"x":4,"y":1},{"x":3,"y":1},{"x":3,"y":2}]}}}
+PASS all reachable quotient states: exact replay endpoints; no diagonal or wall cable cells; transitions adjacent or stationary.

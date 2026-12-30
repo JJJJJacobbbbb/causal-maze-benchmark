@@ -1,0 +1,28 @@
+v24.24.0
+Built self-contained play.html (39871 bytes)
+PASS candidate build is byte-identical to locked play.html
+PASS 1 parse and initial state, validation
+PASS 2 invalid input is inert; blocked and waited attempts append duplicates
+PASS 3 history lookup, ordered duplicates, loops and cable endpoints
+PASS 4 old-state gate collision and leaving a newly closed gate
+PASS 5 source-specific body, shadow, cable and all/any gate logic
+PASS 6 relative switch entry only and delayed effect
+PASS 7 effective delay conditions require change, not just switch entry
+  observed fixture coverage both, double+, double-, mixed, repeat, rewind, saturation, skip, skipped-switch states 1995
+PASS 8 switch aggregation and read classification via reachable exhaustive fixture
+PASS 9 state and input immutable; branch from earlier snapshot
+  shadow: BFS found a 8-move win, 884 unique states; delayed completion 20 moves
+  cable: BFS found a 7-move win, 1903 unique states; delayed completion 18 moves
+  network: BFS found a 9-move win, 1338 unique states; delayed completion 22 moves
+PASS 10 all fixed levels solved independently, objective is simultaneous, par advisory
+10 rule test groups passed.
+PASS geometry: 12490 actual reachable states; 987492 sampled points on grid-respecting real paths; 177 branching states; 6682 observed duplicate historical edges.
+PASS 1 en-US shadow actual UI state and target/history/terminal handlers, SVG render
+PASS 2 en-US cable actual UI state and target/history/terminal handlers, SVG render
+PASS 3 en-US network actual UI state and target/history/terminal handlers, SVG render
+PASS 4 en-US language, per-level retention, Undo branch, replay, keyboard
+PASS 5 zh-CN shadow actual UI state and target/history/terminal handlers, SVG render
+PASS 6 zh-CN cable actual UI state and target/history/terminal handlers, SVG render
+PASS 7 zh-CN network actual UI state and target/history/terminal handlers, SVG render
+PASS 8 zh-CN language, per-level retention, Undo branch, replay, keyboard
+8 mock-DOM test groups passed; generated SVG/PNG board renderings are not browser screenshots.

@@ -1,0 +1,15 @@
+V18 actual draw()-function geometry audit (instrumented mock Canvas, not pixels/browser)
+v24.24.0
+60ba9291d09f44aa2795f1e487e4981ea23bf9401d8ad026a10d9e6d79ba5c92  src/ui.js
+89d6770e05ea215f5c0bb230b051dc3a48ad46f71fade26f0372792e8a83031d  dist/Causal-Maze.html
+PASS exact V17 tether drawing block byte equality 99c384cc4556bae265d4f7c98a984b4436c220904230de8e15bb61a1d8ca915d
+PASS actual live trail shadow states 1868 chainEdges 3107 chains 2146 sampledSegments 7546 centerlineSamples 188650
+PASS target contact indication remains inside only required powered cable tile(s); no target route shadow [] segments 0
+PASS continuous wall background with exact walkable floor grid only shadow walkableTiles 13
+PASS actual live trail cable states 4228 chainEdges 9532 chains 6130 sampledSegments 27727 centerlineSamples 693175
+PASS target contact indication remains inside only required powered cable tile(s); no target route cable [{"tag":"a","x":3,"y":2}] segments 1
+PASS continuous wall background with exact walkable floor grid only cable walkableTiles 19
+PASS actual live trail network states 2622 chainEdges 3974 chains 2914 sampledSegments 13249 centerlineSamples 331225
+PASS target contact indication remains inside only required powered cable tile(s); no target route network [{"tag":"b","x":5,"y":1}] segments 1
+PASS continuous wall background with exact walkable floor grid only network walkableTiles 10
+PASS every reachable live trail covers exact adjacency graph and sampled centerline remains in visited tiles; targets disclose local contact only; floor grid matches actual level geometry.

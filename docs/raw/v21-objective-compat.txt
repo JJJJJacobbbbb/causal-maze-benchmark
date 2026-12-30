@@ -1,0 +1,8 @@
+PASS exact gate/door and powered/plate kind equivalence without losing checks 134
+PASS rejects wrong gate tag after alias R06 failed subchecks 19
+PASS rejects wrong plate tag after alias R06 failed subchecks 14
+PASS rejects false required predicate after alias R06 failed subchecks 13
+PASS rejects missing powered condition R06 failed subchecks 14
+PASS rejects unknown arbitrary alias R06 failed subchecks 19
+PASS rejects wrong event-rule identity R06 failed subchecks 1
+PASS compatibility regression: only two observed kind aliases are accepted; wrong tags, truth, missing and unknown predicates still rejected.

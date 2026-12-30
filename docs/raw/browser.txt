@@ -1,0 +1,115 @@
+Artifact SHA-256: 89d6770e05ea215f5c0bb230b051dc3a48ad46f71fade26f0372792e8a83031d
+PASS zh-360x780 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS zh-360x780 level 1 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-360x780 level 2 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-360x780 level 3 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-360x780 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS zh-360x780 no forced move deadline and reset clears prior branch
+PASS en-360x780 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS en-360x780 level 1 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-360x780 level 2 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-360x780 level 3 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-360x780 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS en-360x780 no forced move deadline and reset clears prior branch
+PASS zh-390x844 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS zh-390x844 level 1 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-390x844 level 2 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-390x844 level 3 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-390x844 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS zh-390x844 no forced move deadline and reset clears prior branch
+PASS en-390x844 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS en-390x844 level 1 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-390x844 level 2 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-390x844 level 3 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-390x844 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS en-390x844 no forced move deadline and reset clears prior branch
+PASS zh-1024x768 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS zh-1024x768 level 1 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-1024x768 level 2 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-1024x768 level 3 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-1024x768 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS zh-1024x768 no forced move deadline and reset clears prior branch
+PASS en-1024x768 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS en-1024x768 level 1 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-1024x768 level 2 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-1024x768 level 3 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-1024x768 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS en-1024x768 no forced move deadline and reset clears prior branch
+PASS zh-1180x820 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS zh-1180x820 level 1 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-1180x820 level 2 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-1180x820 level 3 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-1180x820 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS zh-1180x820 no forced move deadline and reset clears prior branch
+PASS en-1180x820 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS en-1180x820 level 1 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-1180x820 level 2 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-1180x820 level 3 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-1180x820 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS en-1180x820 no forced move deadline and reset clears prior branch
+PASS zh-1280x720 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS zh-1280x720 level 1 keyboard solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-1280x720 level 2 keyboard solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-1280x720 level 3 keyboard solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-1280x720 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS zh-1280x720 no forced move deadline and reset clears prior branch
+PASS en-1280x720 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS en-1280x720 level 1 keyboard solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-1280x720 level 2 keyboard solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-1280x720 level 3 keyboard solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-1280x720 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS en-1280x720 no forced move deadline and reset clears prior branch
+PASS zh-1366x768 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS zh-1366x768 level 1 keyboard solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-1366x768 level 2 keyboard solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-1366x768 level 3 keyboard solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-1366x768 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS zh-1366x768 no forced move deadline and reset clears prior branch
+PASS en-1366x768 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS en-1366x768 level 1 keyboard solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-1366x768 level 2 keyboard solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-1366x768 level 3 keyboard solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-1366x768 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS en-1366x768 no forced move deadline and reset clears prior branch
+PASS zh-844x390 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS zh-844x390 level 1 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-844x390 level 2 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-844x390 level 3 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-844x390 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS zh-844x390 no forced move deadline and reset clears prior branch
+PASS en-844x390 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS en-844x390 level 1 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-844x390 level 2 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-844x390 level 3 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-844x390 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS en-844x390 no forced move deadline and reset clears prior branch
+PASS zh-768x1024 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS zh-768x1024 level 1 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-768x1024 level 2 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-768x1024 level 3 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-768x1024 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS zh-768x1024 no forced move deadline and reset clears prior branch
+PASS en-768x1024 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS en-768x1024 level 1 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-768x1024 level 2 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-768x1024 level 3 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-768x1024 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS en-768x1024 no forced move deadline and reset clears prior branch
+PASS zh-820x1180 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS zh-820x1180 level 1 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-820x1180 level 2 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-820x1180 level 3 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS zh-820x1180 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS zh-820x1180 no forced move deadline and reset clears prior branch
+PASS en-820x1180 all three main-dominant board pairs and controls fully visible; smaller readable target; no scrolling
+PASS en-820x1180 level 1 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-820x1180 level 2 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-820x1180 level 3 touch solved via genuine witness, step-by-step state, fixed target and undo
+PASS en-820x1180 target, help and move-history access, language toggles preserve complete game state; four exact trail fixtures checked
+PASS en-820x1180 no forced move deadline and reset clears prior branch
+PASS Reduced-motion and rapid nonblocking feedback: immediate action state and pixel-exact settled/undo restoration
+PASS Both isolated starter previews render offline with all original art loaded
+PASS Zero uncaught runtime errors and zero HTTP/HTTPS external requests
+Trail evidence: {"states":1752,"edgeComparisons":3376,"chainEdgeComparisons":3376,"retracedStates":108,"branchStates":36,"maxDegree":3,"fixtures":72,"pixelChecks":72}
+UI evidence: {"persistence":18,"terminal":54,"nextResume":18,"feedbackEvents":164,"feedbackSettled":1,"targetContacts":720,"targetPixelChecks":180,"reducedMotion":3,"rapidInput":1,"wallSamples":2952}
+111 V18 real Chromium browser test groups passed

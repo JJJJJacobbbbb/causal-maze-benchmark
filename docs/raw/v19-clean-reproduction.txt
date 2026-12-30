@@ -1,0 +1,7 @@
+Clean buyer checkpoint: fda46164eb1e881be218c0acd84019bdb5526b9a
+Candidate extracted from checkpoint src/dist only into separate folder; no evaluator or docs in candidate tree.
+Commands (relative paths generalized):
+node build.cjs; git diff --exit-code -- dist; node tests/engine.test.cjs; node evaluator/scoring.test.cjs
+node evaluator/run.cjs --candidate <separate-reference-candidate> --entry dist/Causal-Maze.html --seed 12648430 --count 12 --review docs/evaluator-demo/reference-self-review.json --out <results> --chromium <Chromium executable>
+Exit 0, clean buyer git status (before results copied); HTML SHA-256 89d6770e05ea215f5c0bb230b051dc3a48ad46f71fade26f0372792e8a83031d
+PASS 100/100; 220/220 evidence checks passed; hard gates: none failed; pending: none

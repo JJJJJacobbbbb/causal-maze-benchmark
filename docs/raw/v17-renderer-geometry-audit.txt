@@ -1,0 +1,14 @@
+V17 actual draw()-function geometry audit (instrumented mock Canvas, not pixels/browser)
+v24.24.0
+0d0ad273cd5bf6dbd6fa512d4b099dee4824aaf55cd8722a95002c0b58ce97f3  src/ui.js
+2a94c57c0b2405a28018c052ee519aa4812ed071e91577bbf5b949dbc3b7f0c4  dist/Causal-Maze.html
+PASS exact V16 tether drawing block byte equality 99c384cc4556bae265d4f7c98a984b4436c220904230de8e15bb61a1d8ca915d
+PASS actual live trail shadow states 1868 chainEdges 3107 chains 2146 sampledSegments 7546 centerlineSamples 188650
+PASS target contact indication remains inside only required powered cable tile(s); no target route shadow [] segments 0
+PASS actual live trail cable states 4228 chainEdges 9532 chains 6130 sampledSegments 27727 centerlineSamples 693175
+PASS target contact indication remains inside only required powered cable tile(s); no target route cable [{"tag":"a","x":3,"y":2}] segments 1
+PASS actual live trail network states 2622 chainEdges 3974 chains 2914 sampledSegments 13249 centerlineSamples 331225
+PASS target contact indication remains inside only required powered cable tile(s); no target route network [{"tag":"b","x":5,"y":1}] segments 1
+PASS every reachable live trail covers exact adjacency graph and sampled centerline remains in visited tiles; targets disclose local contact only.
+
+Post-audit terminal handler-only revision: both final HTML filenames byte-identical, 66,998 B, SHA256 5380fdd8ce6fcff01bc0b9aa916df2382e57b64da6311982d8d7b02a4f18d370. The actual draw() function (including trailing source whitespace up to iconDraw) SHA256 20c14c0e8251395445171e1e0f0b486e7a238503b332ee3d7fd3d3434d073d5f remains byte-identical to the audited render source, so the above measured geometry audit remains applicable. No geometry rerun claimed.

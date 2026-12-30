@@ -1,0 +1,31 @@
+✔ final Replay-only is a valid actual UI control (1.143305ms)
+✔ reference legacy final terminalNext alias is valid (0.177964ms)
+✔ explicit Replay preferred on final when both visible (0.1416ms)
+✔ nonfinal requires genuine visible Next (0.122442ms)
+✔ nonfinal Replay-only does not satisfy Next (0.466321ms)
+✔ final without any visible Replay or legacy alias rejected (0.157925ms)
+✔ flat reference metadata accepted without optional activity field (0.964049ms)
+✔ nested candidate position with connected:true accepted (0.235449ms)
+✔ equivalent explicit active true and consistent nested+flat alias accepted (0.265864ms)
+✔ contact ordering independent, two array aliases semantically equivalent (0.355918ms)
+✔ false connected flag rejected (0.181559ms)
+✔ false active flag rejected even if connected true (0.245344ms)
+✔ non-boolean activity flag rejected (0.128481ms)
+✔ wrong coordinates fail exact expected contact check (0.142832ms)
+✔ flat and nested conflicting coords rejected (0.132496ms)
+✔ partially specified flat alias rejected instead of hiding under nested coords (0.136071ms)
+✔ noninteger coordinates rejected (0.152726ms)
+✔ duplicate contacts rejected despite alternate representations (0.174929ms)
+✔ wrong tag rejected at exact expected comparison (0.144143ms)
+✔ conflicting contact array aliases rejected (0.136552ms)
+✔ invented future route embedded in contact rejected (0.137334ms)
+✔ no powered contact means exact empty array (0.10111ms)
+✔ spurious contact on target without cable rejected (0.125236ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 118.978202

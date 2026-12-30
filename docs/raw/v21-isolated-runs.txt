@@ -1,0 +1,13 @@
+V21 evaluator code checkpoint 56ee435c1532961432d0c541e9a0be14a8bbf99d.
+Locked V20 rubric SHA-256 7d92d86cc84209703401a0251768d885ab2f928215cc6d803fed97b94583709b, unchanged.
+Linux x64 Node v24.24.0 / Playwright 1.62.1 / Chromium 158.0.8127.0. Separate network namespace, read-only buyer and exact candidate file mounts, clear environment and ephemeral home, dedicated writable output.
+Actual independent candidate run:
+node evaluator/run.cjs --candidate /candidate --entry play.html --seed 12648430 --count 12 --out /results --chromium /browser/chromium --browser-adapter /candidate/acceptance-selectors.json --review /review.json
+Entry SHA 95d0d593a7f7ff92bbea49827cdbed391695438af33edeba06f509d8e4bfd5b1; selector SHA cf59cfc9187e2299315863c54572748cd0f79a7a594769c2f7c8a65d301b87df; no game metadata injection or engine adapter. Candidate ZIP SHA 9514d9b5098084dd2c3730374c2acd7176bb410871d3d96b5cb5ae724ae43e91.
+PASS 100/100; 220/220 evidence checks passed; hard gates: none failed; pending: none
+V21_CANDIDATE_EXIT=0; supplemental 6/10 (four true viewport scroll failures: 844x390 zh/en and 1280x720 zh/en); zero network/console/page errors. Evaluator-agent review; not original or buyer acceptance.
+Actual reference run:
+node evaluator/run.cjs --candidate /candidate --entry dist/Causal-Maze.html --seed 12648430 --count 12 --out /results --chromium /browser/chromium --review /review.json
+Entry SHA 89d6770e05ea215f5c0bb230b051dc3a48ad46f71fade26f0372792e8a83031d unchanged, separate src/dist-only reference extraction.
+PASS 100/100; 220/220 evidence checks passed; hard gates: none failed; pending: none
+V21_REFERENCE_EXIT=0; supplemental 10/10; zero network/console/page errors. Development self-review demonstration only.

@@ -1,0 +1,19 @@
+PASS: disposable reset-on-tab mutant rejected exactly by R07; other groups pass.
+{
+  "referenceSha256": "89d6770e05ea215f5c0bb230b051dc3a48ad46f71fade26f0372792e8a83031d",
+  "mutantSha256": "5fabcb6af768fba7a9986d09ca5d4cdf8179f629f0fd1eb15be9cd2e720643b8",
+  "seed": 12345,
+  "failed": [
+    "R07"
+  ],
+  "repro": {
+    "entry": "reset-on-tab-mutant.html",
+    "viewport": [
+      390,
+      844
+    ],
+    "locale": "zh-CN",
+    "actions": "L1 RR, L2 R, L1 undo, L2 reset, L1 resume/win, next resumes L2"
+  },
+  "error": "same level click reset"
+}

@@ -1,0 +1,37 @@
+PASS shared starting cell and position zero
+PASS body moves while shadow reads clamped historical coordinates
+PASS wall and closed gate append stationary positions without mutating input
+PASS wait appends same coordinate and advances clock
+PASS cable is chronological positions from read index inclusive
+PASS cable interior powers plate when neither endpoint stands there
+PASS cable endpoints count even on overlap; repeated cells do not double count
+PASS body-only plate ignores cable and shadow
+PASS shadow-only plate ignores body and cable
+PASS movement tests prior doors even when shadow opens gate during same beat
+PASS shadow follows closed gate history without collision testing
+PASS all gate requires combined plates and any gate activates with either
+PASS relative switch changes delay next beat only; current cable uses old delay
+PASS standing, waiting and blocking on a clock does not re-trigger
+PASS same physical switch simultaneous entry counts once
+PASS same sign distinct physical switches both count and clamp once at upper limit
+PASS same sign distinct negative switches clamp once at lower limit
+PASS opposing switches cancel independent of which endpoint enters which sign
+PASS opposing switch cancellation at boundary proves summing before clamping
+PASS single entries saturate at min and max but remain logged with effective delta zero
+PASS leaving and revisiting switch triggers anew while cable contact alone cannot
+PASS skip creates a direct multi-cell jump; intermediate switch does not trigger
+PASS single +1 lengthens delay by holding read index, rather than coordinate interpolation
+PASS echo stays put for repeated index or repeated coordinate
+PASS conditional preview exactly equals successive hypothetical waits, including clocks
+PASS undo restored snapshots support independent branch and preview
+PASS unsupported commands, invalid map and bad plate/gate spec rejected
+PASS all three BFS paths attain goals; shortest length matches optional par
+PASS waits beyond par never prevent victory; no arbitrary deadline
+PASS all three levels admit genuinely different legal positional histories
+PASS endpoint-only circuit cannot solve puzzles requiring interior cable contact
+PASS first puzzle's shadow plate and gate are mechanically necessary
+PASS final goal independently checks positions, visible calibrated delay, gates and plate powers; no event checklist
+PASS third puzzle requires both signed changes to attain the full visible calibrated target
+PASS third puzzle's natural route includes simultaneous opposite cancellation and a real next-beat lag contraction
+PASS same-tick cancellation is optional on third puzzle, not an arbitrary win requirement
+36 final rule and objective tests passed

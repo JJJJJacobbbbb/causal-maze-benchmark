@@ -1,0 +1,5 @@
+Artifact SHA-256: 89d6770e05ea215f5c0bb230b051dc3a48ad46f71fade26f0372792e8a83031d
+PASS V18 supplementary portrait tablet dual-map and touch state 768 1024 zh-CN
+PASS V18 supplementary portrait tablet dual-map and touch state 768 1024 en-US
+PASS V18 supplementary portrait tablet dual-map and touch state 820 1180 zh-CN
+PASS V18 supplementary portrait tablet dual-map and touch state 820 1180 en-US

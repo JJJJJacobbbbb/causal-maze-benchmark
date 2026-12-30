@@ -1,0 +1,19 @@
+V16 actual renderer-function geometry audit (mock Canvas calls, not a pixel/browser test)
+v24.24.0
+12ddfd3ce3a28792c98ed5a67909ab10e1894efc367a80496b2c68ddd604efc6  src/ui.js
+b6089d453908cd2d59f7d9ecf9707c374c7c844213c0e68e43157dcfc112731a  dist/Causal-Maze.html
+PASS shadow states 1868 chainEdges 3107 chains 2146 sampledSegments 7546 centerlineSamples 188650
+fixture W {"cable":[{"x":1,"y":1},{"x":1,"y":1}],"hero":{"x":1,"y":1},"echo":{"x":1,"y":1},"edges":0,"chains":0,"segments":1}
+fixture RL {"cable":[{"x":1,"y":1},{"x":2,"y":1},{"x":1,"y":1}],"hero":{"x":1,"y":1},"echo":{"x":1,"y":1},"edges":1,"chains":1,"segments":3}
+fixture DRRWWURR {"cable":[{"x":3,"y":2},{"x":3,"y":1},{"x":4,"y":1},{"x":5,"y":1}],"hero":{"x":5,"y":1},"echo":{"x":3,"y":2},"edges":3,"chains":1,"segments":6}
+PASS cable states 4228 chainEdges 9532 chains 6130 sampledSegments 27727 centerlineSamples 693175
+fixture W {"cable":[{"x":1,"y":1},{"x":1,"y":1}],"hero":{"x":1,"y":1},"echo":{"x":1,"y":1},"edges":0,"chains":0,"segments":1}
+fixture RL {"cable":[{"x":1,"y":1},{"x":2,"y":1},{"x":1,"y":1}],"hero":{"x":1,"y":1},"echo":{"x":1,"y":1},"edges":1,"chains":1,"segments":3}
+fixture RRLD {"cable":[{"x":1,"y":1},{"x":2,"y":1},{"x":3,"y":1},{"x":2,"y":1},{"x":2,"y":2}],"hero":{"x":2,"y":2},"echo":{"x":1,"y":1},"edges":3,"chains":3,"segments":5}
+fixture RDDRURR {"cable":[{"x":2,"y":3},{"x":3,"y":3},{"x":3,"y":2},{"x":4,"y":2},{"x":5,"y":2}],"hero":{"x":5,"y":2},"echo":{"x":2,"y":3},"edges":4,"chains":2,"segments":16}
+PASS network states 2622 chainEdges 3974 chains 2914 sampledSegments 13249 centerlineSamples 331225
+fixture W {"cable":[{"x":1,"y":1},{"x":1,"y":1}],"hero":{"x":1,"y":1},"echo":{"x":1,"y":1},"edges":0,"chains":0,"segments":1}
+fixture RL {"cable":[{"x":1,"y":1},{"x":2,"y":1},{"x":1,"y":1}],"hero":{"x":1,"y":1},"echo":{"x":1,"y":1},"edges":1,"chains":1,"segments":3}
+fixture RRRLD {"cable":[{"x":2,"y":1},{"x":3,"y":1},{"x":4,"y":1},{"x":3,"y":1},{"x":3,"y":2}],"hero":{"x":3,"y":2},"echo":{"x":2,"y":1},"edges":3,"chains":3,"segments":5}
+fixture RRRDWURRR {"cable":[{"x":4,"y":1},{"x":5,"y":1},{"x":6,"y":1},{"x":7,"y":1}],"hero":{"x":7,"y":1},"echo":{"x":4,"y":1},"edges":3,"chains":2,"segments":12}
+PASS exact graph coverage, unique chain edges, path nodes and sampled centerline containment across every reachable quotient state.

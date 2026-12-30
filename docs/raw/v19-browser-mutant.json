@@ -1,0 +1,2941 @@
+{
+  "kind": "buyer-evaluator-negative-control",
+  "mutation": "Every level selection resets an existing session",
+  "referenceSha256": "89d6770e05ea215f5c0bb230b051dc3a48ad46f71fade26f0372792e8a83031d",
+  "mutantSha256": "5fabcb6af768fba7a9986d09ca5d4cdf8179f629f0fd1eb15be9cd2e720643b8",
+  "seed": 12345,
+  "expectedFailedGroup": "R07",
+  "observedFailedGroups": [
+    "R07"
+  ],
+  "passed": true,
+  "environment": {
+    "browser": "Chromium",
+    "version": "158.0.8127.0",
+    "playwright": "1.62.1",
+    "offline": true,
+    "seed": 12345,
+    "networkRequests": 0,
+    "uncaughtPageErrors": 0,
+    "consoleErrors": 0,
+    "requiredViewports": [
+      [
+        360,
+        780
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        1180,
+        820
+      ],
+      [
+        1280,
+        860
+      ]
+    ],
+    "supplementaryViewports": [
+      [
+        844,
+        390
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        820,
+        1180
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        1366,
+        768
+      ]
+    ],
+    "supplementary": [
+      {
+        "name": "844×390 zh-CN responsive actual UI",
+        "passed": true,
+        "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+        "actual": {
+          "locale": "zh-CN",
+          "levels": [
+            {
+              "level": 1,
+              "viewport": [
+                844,
+                390
+              ],
+              "scroll": [
+                844,
+                390
+              ],
+              "current": [
+                479.296875,
+                205
+              ],
+              "target": [
+                266.25,
+                90
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 2,
+              "viewport": [
+                844,
+                390
+              ],
+              "scroll": [
+                844,
+                390
+              ],
+              "current": [
+                479.296875,
+                205
+              ],
+              "target": [
+                266.25,
+                90
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 3,
+              "viewport": [
+                844,
+                390
+              ],
+              "scroll": [
+                844,
+                390
+              ],
+              "current": [
+                479.296875,
+                199.375
+              ],
+              "target": [
+                266.25,
+                90
+              ],
+              "minControl": 44,
+              "terminal": false
+            }
+          ],
+          "languageLabels": {
+            "before": [
+              "怎么玩",
+              "目标 0/8 条件 ›",
+              "行动回放 ›",
+              "↺ 重来",
+              "↶ 撤销",
+              "1 影子",
+              "2 线缆",
+              "3 延迟"
+            ],
+            "after": [
+              "How to play",
+              "Target 0/8 Goals ›",
+              "Move replay ›",
+              "↺ Restart",
+              "↶ Undo",
+              "1 Shadow",
+              "2 Cable",
+              "3 Delay"
+            ]
+          }
+        },
+        "repro": {
+          "entry": "reset-on-tab-mutant.html",
+          "viewport": [
+            844,
+            390
+          ],
+          "locale": "zh-CN",
+          "actions": "All levels first move; target/history/help; language toggle",
+          "input": "touch"
+        }
+      },
+      {
+        "name": "844×390 en-US responsive actual UI",
+        "passed": true,
+        "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+        "actual": {
+          "locale": "en-US",
+          "levels": [
+            {
+              "level": 1,
+              "viewport": [
+                844,
+                390
+              ],
+              "scroll": [
+                844,
+                390
+              ],
+              "current": [
+                479.296875,
+                205
+              ],
+              "target": [
+                266.25,
+                90
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 2,
+              "viewport": [
+                844,
+                390
+              ],
+              "scroll": [
+                844,
+                390
+              ],
+              "current": [
+                479.296875,
+                205
+              ],
+              "target": [
+                266.25,
+                90
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 3,
+              "viewport": [
+                844,
+                390
+              ],
+              "scroll": [
+                844,
+                390
+              ],
+              "current": [
+                479.296875,
+                199.375
+              ],
+              "target": [
+                266.25,
+                90
+              ],
+              "minControl": 44,
+              "terminal": false
+            }
+          ],
+          "languageLabels": {
+            "before": [
+              "How to play",
+              "Target 0/8 Goals ›",
+              "Move replay ›",
+              "↺ Restart",
+              "↶ Undo",
+              "1 Shadow",
+              "2 Cable",
+              "3 Delay"
+            ],
+            "after": [
+              "怎么玩",
+              "目标 0/8 条件 ›",
+              "行动回放 ›",
+              "↺ 重来",
+              "↶ 撤销",
+              "1 影子",
+              "2 线缆",
+              "3 延迟"
+            ]
+          }
+        },
+        "repro": {
+          "entry": "reset-on-tab-mutant.html",
+          "viewport": [
+            844,
+            390
+          ],
+          "locale": "en-US",
+          "actions": "All levels first move; target/history/help; language toggle",
+          "input": "touch"
+        }
+      },
+      {
+        "name": "768×1024 zh-CN responsive actual UI",
+        "passed": true,
+        "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+        "actual": {
+          "locale": "zh-CN",
+          "levels": [
+            {
+              "level": 1,
+              "viewport": [
+                768,
+                1024
+              ],
+              "scroll": [
+                768,
+                1024
+              ],
+              "current": [
+                742,
+                201
+              ],
+              "target": [
+                300,
+                116
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 2,
+              "viewport": [
+                768,
+                1024
+              ],
+              "scroll": [
+                768,
+                1024
+              ],
+              "current": [
+                742,
+                201
+              ],
+              "target": [
+                300,
+                116
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 3,
+              "viewport": [
+                768,
+                1024
+              ],
+              "scroll": [
+                768,
+                1024
+              ],
+              "current": [
+                742,
+                201
+              ],
+              "target": [
+                300,
+                116
+              ],
+              "minControl": 44,
+              "terminal": false
+            }
+          ],
+          "languageLabels": {
+            "before": [
+              "怎么玩",
+              "目标 0/8 条件 ›",
+              "行动回放 ›",
+              "↺ 重来",
+              "↶ 撤销",
+              "1 影子",
+              "2 线缆",
+              "3 延迟"
+            ],
+            "after": [
+              "How to play",
+              "Target 0/8 Goals ›",
+              "Move replay ›",
+              "↺ Restart",
+              "↶ Undo",
+              "1 Shadow",
+              "2 Cable",
+              "3 Delay"
+            ]
+          }
+        },
+        "repro": {
+          "entry": "reset-on-tab-mutant.html",
+          "viewport": [
+            768,
+            1024
+          ],
+          "locale": "zh-CN",
+          "actions": "All levels first move; target/history/help; language toggle",
+          "input": "touch"
+        }
+      },
+      {
+        "name": "768×1024 en-US responsive actual UI",
+        "passed": true,
+        "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+        "actual": {
+          "locale": "en-US",
+          "levels": [
+            {
+              "level": 1,
+              "viewport": [
+                768,
+                1024
+              ],
+              "scroll": [
+                768,
+                1024
+              ],
+              "current": [
+                742,
+                201
+              ],
+              "target": [
+                300,
+                116
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 2,
+              "viewport": [
+                768,
+                1024
+              ],
+              "scroll": [
+                768,
+                1024
+              ],
+              "current": [
+                742,
+                201
+              ],
+              "target": [
+                300,
+                116
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 3,
+              "viewport": [
+                768,
+                1024
+              ],
+              "scroll": [
+                768,
+                1024
+              ],
+              "current": [
+                742,
+                201
+              ],
+              "target": [
+                300,
+                116
+              ],
+              "minControl": 44,
+              "terminal": false
+            }
+          ],
+          "languageLabels": {
+            "before": [
+              "How to play",
+              "Target 0/8 Goals ›",
+              "Move replay ›",
+              "↺ Restart",
+              "↶ Undo",
+              "1 Shadow",
+              "2 Cable",
+              "3 Delay"
+            ],
+            "after": [
+              "怎么玩",
+              "目标 0/8 条件 ›",
+              "行动回放 ›",
+              "↺ 重来",
+              "↶ 撤销",
+              "1 影子",
+              "2 线缆",
+              "3 延迟"
+            ]
+          }
+        },
+        "repro": {
+          "entry": "reset-on-tab-mutant.html",
+          "viewport": [
+            768,
+            1024
+          ],
+          "locale": "en-US",
+          "actions": "All levels first move; target/history/help; language toggle",
+          "input": "touch"
+        }
+      },
+      {
+        "name": "820×1180 zh-CN responsive actual UI",
+        "passed": true,
+        "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+        "actual": {
+          "locale": "zh-CN",
+          "levels": [
+            {
+              "level": 1,
+              "viewport": [
+                820,
+                1180
+              ],
+              "scroll": [
+                820,
+                1180
+              ],
+              "current": [
+                468.40625,
+                215.453125
+              ],
+              "target": [
+                258.5,
+                118.90625
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 2,
+              "viewport": [
+                820,
+                1180
+              ],
+              "scroll": [
+                820,
+                1180
+              ],
+              "current": [
+                468.40625,
+                267.921875
+              ],
+              "target": [
+                258.5,
+                147.859375
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 3,
+              "viewport": [
+                820,
+                1180
+              ],
+              "scroll": [
+                820,
+                1180
+              ],
+              "current": [
+                468.40625,
+                194.84375
+              ],
+              "target": [
+                258.5,
+                107.53125
+              ],
+              "minControl": 44,
+              "terminal": false
+            }
+          ],
+          "languageLabels": {
+            "before": [
+              "怎么玩",
+              "目标 0/8 条件 ›",
+              "行动回放 ›",
+              "↺ 重来",
+              "↶ 撤销",
+              "1 影子",
+              "2 线缆",
+              "3 延迟"
+            ],
+            "after": [
+              "How to play",
+              "Target 0/8 Goals ›",
+              "Move replay ›",
+              "↺ Restart",
+              "↶ Undo",
+              "1 Shadow",
+              "2 Cable",
+              "3 Delay"
+            ]
+          }
+        },
+        "repro": {
+          "entry": "reset-on-tab-mutant.html",
+          "viewport": [
+            820,
+            1180
+          ],
+          "locale": "zh-CN",
+          "actions": "All levels first move; target/history/help; language toggle",
+          "input": "touch"
+        }
+      },
+      {
+        "name": "820×1180 en-US responsive actual UI",
+        "passed": true,
+        "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+        "actual": {
+          "locale": "en-US",
+          "levels": [
+            {
+              "level": 1,
+              "viewport": [
+                820,
+                1180
+              ],
+              "scroll": [
+                820,
+                1180
+              ],
+              "current": [
+                468.40625,
+                215.453125
+              ],
+              "target": [
+                258.5,
+                118.90625
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 2,
+              "viewport": [
+                820,
+                1180
+              ],
+              "scroll": [
+                820,
+                1180
+              ],
+              "current": [
+                468.40625,
+                267.921875
+              ],
+              "target": [
+                258.5,
+                147.859375
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 3,
+              "viewport": [
+                820,
+                1180
+              ],
+              "scroll": [
+                820,
+                1180
+              ],
+              "current": [
+                468.40625,
+                194.84375
+              ],
+              "target": [
+                258.5,
+                107.53125
+              ],
+              "minControl": 44,
+              "terminal": false
+            }
+          ],
+          "languageLabels": {
+            "before": [
+              "How to play",
+              "Target 0/8 Goals ›",
+              "Move replay ›",
+              "↺ Restart",
+              "↶ Undo",
+              "1 Shadow",
+              "2 Cable",
+              "3 Delay"
+            ],
+            "after": [
+              "怎么玩",
+              "目标 0/8 条件 ›",
+              "行动回放 ›",
+              "↺ 重来",
+              "↶ 撤销",
+              "1 影子",
+              "2 线缆",
+              "3 延迟"
+            ]
+          }
+        },
+        "repro": {
+          "entry": "reset-on-tab-mutant.html",
+          "viewport": [
+            820,
+            1180
+          ],
+          "locale": "en-US",
+          "actions": "All levels first move; target/history/help; language toggle",
+          "input": "touch"
+        }
+      },
+      {
+        "name": "1280×720 zh-CN responsive actual UI",
+        "passed": true,
+        "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+        "actual": {
+          "locale": "zh-CN",
+          "levels": [
+            {
+              "level": 1,
+              "viewport": [
+                1280,
+                720
+              ],
+              "scroll": [
+                1280,
+                720
+              ],
+              "current": [
+                764.28125,
+                351.5625
+              ],
+              "target": [
+                405.4375,
+                186.5
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 2,
+              "viewport": [
+                1280,
+                720
+              ],
+              "scroll": [
+                1280,
+                720
+              ],
+              "current": [
+                764.28125,
+                437.15625
+              ],
+              "target": [
+                405.4375,
+                195
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 3,
+              "viewport": [
+                1280,
+                720
+              ],
+              "scroll": [
+                1280,
+                720
+              ],
+              "current": [
+                764.28125,
+                317.9375
+              ],
+              "target": [
+                405.4375,
+                168.65625
+              ],
+              "minControl": 44,
+              "terminal": false
+            }
+          ],
+          "languageLabels": {
+            "before": [
+              "怎么玩",
+              "目标 0/8 条件 ›",
+              "行动回放 ›",
+              "↺ 重来",
+              "↶ 撤销",
+              "1 影子",
+              "2 线缆",
+              "3 延迟"
+            ],
+            "after": [
+              "How to play",
+              "Target 0/8 Goals ›",
+              "Move replay ›",
+              "↺ Restart",
+              "↶ Undo",
+              "1 Shadow",
+              "2 Cable",
+              "3 Delay"
+            ]
+          }
+        },
+        "repro": {
+          "entry": "reset-on-tab-mutant.html",
+          "viewport": [
+            1280,
+            720
+          ],
+          "locale": "zh-CN",
+          "actions": "All levels first move; target/history/help; language toggle",
+          "input": "keyboard"
+        }
+      },
+      {
+        "name": "1280×720 en-US responsive actual UI",
+        "passed": true,
+        "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+        "actual": {
+          "locale": "en-US",
+          "levels": [
+            {
+              "level": 1,
+              "viewport": [
+                1280,
+                720
+              ],
+              "scroll": [
+                1280,
+                720
+              ],
+              "current": [
+                764.28125,
+                351.5625
+              ],
+              "target": [
+                405.4375,
+                186.5
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 2,
+              "viewport": [
+                1280,
+                720
+              ],
+              "scroll": [
+                1280,
+                720
+              ],
+              "current": [
+                764.28125,
+                437.15625
+              ],
+              "target": [
+                405.4375,
+                195
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 3,
+              "viewport": [
+                1280,
+                720
+              ],
+              "scroll": [
+                1280,
+                720
+              ],
+              "current": [
+                764.28125,
+                317.9375
+              ],
+              "target": [
+                405.4375,
+                168.65625
+              ],
+              "minControl": 44,
+              "terminal": false
+            }
+          ],
+          "languageLabels": {
+            "before": [
+              "How to play",
+              "Target 0/8 Goals ›",
+              "Move replay ›",
+              "↺ Restart",
+              "↶ Undo",
+              "1 Shadow",
+              "2 Cable",
+              "3 Delay"
+            ],
+            "after": [
+              "怎么玩",
+              "目标 0/8 条件 ›",
+              "行动回放 ›",
+              "↺ 重来",
+              "↶ 撤销",
+              "1 影子",
+              "2 线缆",
+              "3 延迟"
+            ]
+          }
+        },
+        "repro": {
+          "entry": "reset-on-tab-mutant.html",
+          "viewport": [
+            1280,
+            720
+          ],
+          "locale": "en-US",
+          "actions": "All levels first move; target/history/help; language toggle",
+          "input": "keyboard"
+        }
+      },
+      {
+        "name": "1366×768 zh-CN responsive actual UI",
+        "passed": true,
+        "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+        "actual": {
+          "locale": "zh-CN",
+          "levels": [
+            {
+              "level": 1,
+              "viewport": [
+                1366,
+                768
+              ],
+              "scroll": [
+                1366,
+                768
+              ],
+              "current": [
+                817.03125,
+                375.828125
+              ],
+              "target": [
+                434.25,
+                195
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 2,
+              "viewport": [
+                1366,
+                768
+              ],
+              "scroll": [
+                1366,
+                768
+              ],
+              "current": [
+                817.03125,
+                467.328125
+              ],
+              "target": [
+                434.25,
+                195
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 3,
+              "viewport": [
+                1366,
+                768
+              ],
+              "scroll": [
+                1366,
+                768
+              ],
+              "current": [
+                817.03125,
+                339.875
+              ],
+              "target": [
+                434.25,
+                180.640625
+              ],
+              "minControl": 44,
+              "terminal": false
+            }
+          ],
+          "languageLabels": {
+            "before": [
+              "怎么玩",
+              "目标 0/8 条件 ›",
+              "行动回放 ›",
+              "↺ 重来",
+              "↶ 撤销",
+              "1 影子",
+              "2 线缆",
+              "3 延迟"
+            ],
+            "after": [
+              "How to play",
+              "Target 0/8 Goals ›",
+              "Move replay ›",
+              "↺ Restart",
+              "↶ Undo",
+              "1 Shadow",
+              "2 Cable",
+              "3 Delay"
+            ]
+          }
+        },
+        "repro": {
+          "entry": "reset-on-tab-mutant.html",
+          "viewport": [
+            1366,
+            768
+          ],
+          "locale": "zh-CN",
+          "actions": "All levels first move; target/history/help; language toggle",
+          "input": "keyboard"
+        }
+      },
+      {
+        "name": "1366×768 en-US responsive actual UI",
+        "passed": true,
+        "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+        "actual": {
+          "locale": "en-US",
+          "levels": [
+            {
+              "level": 1,
+              "viewport": [
+                1366,
+                768
+              ],
+              "scroll": [
+                1366,
+                768
+              ],
+              "current": [
+                817.03125,
+                375.828125
+              ],
+              "target": [
+                434.25,
+                195
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 2,
+              "viewport": [
+                1366,
+                768
+              ],
+              "scroll": [
+                1366,
+                768
+              ],
+              "current": [
+                817.03125,
+                467.328125
+              ],
+              "target": [
+                434.25,
+                195
+              ],
+              "minControl": 44,
+              "terminal": false
+            },
+            {
+              "level": 3,
+              "viewport": [
+                1366,
+                768
+              ],
+              "scroll": [
+                1366,
+                768
+              ],
+              "current": [
+                817.03125,
+                339.875
+              ],
+              "target": [
+                434.25,
+                180.640625
+              ],
+              "minControl": 44,
+              "terminal": false
+            }
+          ],
+          "languageLabels": {
+            "before": [
+              "How to play",
+              "Target 0/8 Goals ›",
+              "Move replay ›",
+              "↺ Restart",
+              "↶ Undo",
+              "1 Shadow",
+              "2 Cable",
+              "3 Delay"
+            ],
+            "after": [
+              "怎么玩",
+              "目标 0/8 条件 ›",
+              "行动回放 ›",
+              "↺ 重来",
+              "↶ 撤销",
+              "1 影子",
+              "2 线缆",
+              "3 延迟"
+            ]
+          }
+        },
+        "repro": {
+          "entry": "reset-on-tab-mutant.html",
+          "viewport": [
+            1366,
+            768
+          ],
+          "locale": "en-US",
+          "actions": "All levels first move; target/history/help; language toggle",
+          "input": "keyboard"
+        }
+      }
+    ]
+  },
+  "groups": [
+    {
+      "id": "R01",
+      "name": "Real offline browser entry",
+      "passed": true,
+      "checks": [
+        {
+          "name": "Offline local document and actual UI entry",
+          "passed": true,
+          "expected": "local playable HTML, initial level state, no remote request",
+          "actual": {
+            "url": "file:reset-on-tab-mutant.html",
+            "turn": 0,
+            "visibleBoards": true
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              390,
+              844
+            ],
+            "locale": "en-US",
+            "actions": "open local entry"
+          }
+        },
+        {
+          "name": "Network and uncaught runtime inspection",
+          "passed": true,
+          "expected": "zero HTTP/HTTPS/WebSocket requests and zero uncaught page errors",
+          "actual": {
+            "requests": 0,
+            "uncaught": 0
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "allBrowserContexts": true
+          }
+        }
+      ],
+      "manualReviewRequired": true,
+      "environment": {
+        "browser": "Chromium",
+        "version": "158.0.8127.0",
+        "offline": true,
+        "seed": 12345
+      }
+    },
+    {
+      "id": "R02",
+      "name": "Exactly one settled action and legal collisions",
+      "passed": true,
+      "checks": [
+        {
+          "name": "Touch exact turn, wall/old gate collision, Wait and invalid input",
+          "passed": true,
+          "expected": "oracle-equivalent settled state after each action; invalid key unchanged",
+          "actual": {
+            "turn": 11,
+            "blocked": 4,
+            "waits": 2,
+            "hero": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              390,
+              844
+            ],
+            "locale": "en-US",
+            "actions": "ULWRRRRDLUW + invalid Q",
+            "input": "touch"
+          }
+        },
+        {
+          "name": "Keyboard exact turn, wall/old gate collision, Wait and invalid input",
+          "passed": true,
+          "expected": "oracle-equivalent settled state after each action; invalid key unchanged",
+          "actual": {
+            "turn": 11,
+            "blocked": 4,
+            "waits": 2,
+            "hero": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              390,
+              844
+            ],
+            "locale": "en-US",
+            "actions": "ULWRRRRDLUW + invalid Q",
+            "input": "keyboard"
+          }
+        }
+      ],
+      "environment": {
+        "browser": "Chromium",
+        "version": "158.0.8127.0",
+        "offline": true,
+        "seed": 12345
+      }
+    },
+    {
+      "id": "R06",
+      "name": "Fixed objectives, actual wins and slower solutions",
+      "passed": true,
+      "checks": [
+        {
+          "name": "Level 1 short genuine browser solution",
+          "passed": true,
+          "expected": "win iff supplied settled target is satisfied; no mandatory move count",
+          "actual": {
+            "turn": 8,
+            "hero": {
+              "x": 5,
+              "y": 1
+            },
+            "echo": {
+              "x": 3,
+              "y": 2
+            },
+            "delay": 3,
+            "doors": {
+              "A": true
+            },
+            "powered": {
+              "a": true
+            },
+            "win": true
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              390,
+              844
+            ],
+            "locale": "en-US",
+            "actions": "RRDRRURR",
+            "level": 1,
+            "input": "touch"
+          }
+        },
+        {
+          "name": "Level 1 slower genuine browser solution",
+          "passed": true,
+          "expected": "win iff supplied settled target is satisfied; no mandatory move count",
+          "actual": {
+            "turn": 11,
+            "hero": {
+              "x": 5,
+              "y": 1
+            },
+            "echo": {
+              "x": 3,
+              "y": 2
+            },
+            "delay": 3,
+            "doors": {
+              "A": true
+            },
+            "powered": {
+              "a": true
+            },
+            "win": true
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              390,
+              844
+            ],
+            "locale": "en-US",
+            "actions": "WWWRRDRRURR",
+            "level": 1,
+            "input": "keyboard"
+          }
+        },
+        {
+          "name": "Level 2 short genuine browser solution",
+          "passed": true,
+          "expected": "win iff supplied settled target is satisfied; no mandatory move count",
+          "actual": {
+            "turn": 7,
+            "hero": {
+              "x": 5,
+              "y": 2
+            },
+            "echo": {
+              "x": 2,
+              "y": 3
+            },
+            "delay": 4,
+            "doors": {
+              "A": true
+            },
+            "powered": {
+              "a": true
+            },
+            "win": true
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              390,
+              844
+            ],
+            "locale": "en-US",
+            "actions": "RDDRURR",
+            "level": 2,
+            "input": "touch"
+          }
+        },
+        {
+          "name": "Level 2 slower genuine browser solution",
+          "passed": true,
+          "expected": "win iff supplied settled target is satisfied; no mandatory move count",
+          "actual": {
+            "turn": 11,
+            "hero": {
+              "x": 5,
+              "y": 2
+            },
+            "echo": {
+              "x": 2,
+              "y": 3
+            },
+            "delay": 4,
+            "doors": {
+              "A": true
+            },
+            "powered": {
+              "a": true
+            },
+            "win": true
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              390,
+              844
+            ],
+            "locale": "en-US",
+            "actions": "WWWWRDDRURR",
+            "level": 2,
+            "input": "keyboard"
+          }
+        },
+        {
+          "name": "Level 3 short genuine browser solution",
+          "passed": true,
+          "expected": "win iff supplied settled target is satisfied; no mandatory move count",
+          "actual": {
+            "turn": 9,
+            "hero": {
+              "x": 7,
+              "y": 1
+            },
+            "echo": {
+              "x": 4,
+              "y": 1
+            },
+            "delay": 3,
+            "doors": {
+              "A": true,
+              "B": true
+            },
+            "powered": {
+              "a": true,
+              "b": true,
+              "c": true
+            },
+            "win": true
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              390,
+              844
+            ],
+            "locale": "en-US",
+            "actions": "RRRDRURRR",
+            "level": 3,
+            "input": "touch"
+          }
+        },
+        {
+          "name": "Level 3 slower genuine browser solution",
+          "passed": true,
+          "expected": "win iff supplied settled target is satisfied; no mandatory move count",
+          "actual": {
+            "turn": 14,
+            "hero": {
+              "x": 7,
+              "y": 1
+            },
+            "echo": {
+              "x": 4,
+              "y": 1
+            },
+            "delay": 3,
+            "doors": {
+              "A": true,
+              "B": true
+            },
+            "powered": {
+              "a": true,
+              "b": true,
+              "c": true
+            },
+            "win": true
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              390,
+              844
+            ],
+            "locale": "en-US",
+            "actions": "WWWWWRRRDRURRR",
+            "level": 3,
+            "input": "keyboard"
+          }
+        }
+      ],
+      "environment": {
+        "browser": "Chromium",
+        "version": "158.0.8127.0",
+        "offline": true,
+        "seed": 12345
+      }
+    },
+    {
+      "id": "R07",
+      "name": "Full undo, independent progress, explicit reset, terminal freeze",
+      "passed": false,
+      "checks": [
+        {
+          "name": "Per-level state and undo, same-tab no-op, explicit reset/replay",
+          "passed": false,
+          "expected": {
+            "turn": 2,
+            "hero": {
+              "x": 3,
+              "y": 1
+            },
+            "echo": {
+              "x": 1,
+              "y": 1
+            },
+            "delay": 3,
+            "positions": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 1
+              }
+            ],
+            "cable": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 1
+              }
+            ],
+            "doors": {
+              "A": false
+            },
+            "powered": {
+              "a": false
+            },
+            "history": [
+              "R",
+              "R"
+            ]
+          },
+          "actual": {
+            "turn": 0,
+            "hero": {
+              "x": 1,
+              "y": 1
+            },
+            "echo": {
+              "x": 1,
+              "y": 1
+            },
+            "delay": 3,
+            "positions": [
+              {
+                "x": 1,
+                "y": 1
+              }
+            ],
+            "cable": [
+              {
+                "x": 1,
+                "y": 1
+              }
+            ],
+            "doors": {
+              "A": false
+            },
+            "powered": {
+              "a": false
+            },
+            "history": []
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              390,
+              844
+            ],
+            "locale": "zh-CN",
+            "actions": "L1 RR, L2 R, L1 undo, L2 reset, L1 resume/win, next resumes L2"
+          },
+          "error": "same level click reset"
+        },
+        {
+          "name": "Terminal freeze, actual undo and branch; final Replay",
+          "passed": true,
+          "expected": "terminal freezes; undo and replay return correct state",
+          "actual": {
+            "terminalFreeze": true,
+            "undo": true,
+            "finalReplay": true
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              390,
+              844
+            ],
+            "locale": "en-US",
+            "actions": "RRRDRURRR + Wait + Undo + final action + Replay"
+          }
+        },
+        {
+          "name": "No deadline or autonomous failure",
+          "passed": true,
+          "expected": "24 valid waits keep level live",
+          "actual": {
+            "turn": 24,
+            "live": true
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              390,
+              844
+            ],
+            "locale": "en-US",
+            "actions": "WWWWWWWWWWWWWWWWWWWWWWWW"
+          }
+        }
+      ],
+      "environment": {
+        "browser": "Chromium",
+        "version": "158.0.8127.0",
+        "offline": true,
+        "seed": 12345
+      }
+    },
+    {
+      "id": "R08",
+      "name": "Current/target hierarchy, one-action target, no autonomous movement",
+      "passed": true,
+      "checks": [
+        {
+          "name": "Always visible current and smaller target; one-action target, fixed target state, idle",
+          "passed": true,
+          "expected": "target local markers only; no hidden automatic moves; terminal does not obscure map",
+          "actual": [
+            {
+              "level": 1,
+              "start": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  390,
+                  844
+                ],
+                "current": [
+                  368,
+                  169.265625
+                ],
+                "target": [
+                  289.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              "end": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  390,
+                  844
+                ],
+                "current": [
+                  368,
+                  169.265625
+                ],
+                "target": [
+                  289.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": true
+              },
+              "turn": 8,
+              "target": {
+                "hero": {
+                  "x": 5,
+                  "y": 1
+                },
+                "echo": {
+                  "x": 3,
+                  "y": 2
+                },
+                "doors": {
+                  "A": true
+                },
+                "powered": {
+                  "a": true
+                },
+                "localCableContacts": []
+              }
+            },
+            {
+              "level": 2,
+              "start": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  390,
+                  844
+                ],
+                "current": [
+                  368,
+                  192
+                ],
+                "target": [
+                  289.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              "end": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  390,
+                  844
+                ],
+                "current": [
+                  368,
+                  192
+                ],
+                "target": [
+                  289.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": true
+              },
+              "turn": 7,
+              "target": {
+                "hero": {
+                  "x": 5,
+                  "y": 2
+                },
+                "echo": {
+                  "x": 2,
+                  "y": 3
+                },
+                "doors": {
+                  "A": true
+                },
+                "powered": {
+                  "a": true
+                },
+                "localCableContacts": [
+                  {
+                    "tag": "a",
+                    "x": 3,
+                    "y": 2
+                  }
+                ]
+              }
+            },
+            {
+              "level": 3,
+              "start": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  390,
+                  844
+                ],
+                "current": [
+                  368,
+                  153.078125
+                ],
+                "target": [
+                  289.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              "end": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  390,
+                  844
+                ],
+                "current": [
+                  368,
+                  153.078125
+                ],
+                "target": [
+                  289.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": true
+              },
+              "turn": 9,
+              "target": {
+                "hero": {
+                  "x": 7,
+                  "y": 1
+                },
+                "echo": {
+                  "x": 4,
+                  "y": 1
+                },
+                "doors": {
+                  "A": true,
+                  "B": true
+                },
+                "powered": {
+                  "a": true,
+                  "b": true,
+                  "c": true
+                },
+                "localCableContacts": [
+                  {
+                    "tag": "b",
+                    "x": 5,
+                    "y": 1
+                  }
+                ]
+              }
+            }
+          ],
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              390,
+              844
+            ],
+            "locale": "zh-CN",
+            "actions": "Each level target detail, idle, first move and genuine win"
+          }
+        }
+      ],
+      "environment": {
+        "browser": "Chromium",
+        "version": "158.0.8127.0",
+        "offline": true,
+        "seed": 12345
+      }
+    },
+    {
+      "id": "R09",
+      "name": "Bilingual responsive controls and sheets",
+      "passed": true,
+      "checks": [
+        {
+          "name": "360×780 zh-CN responsive actual UI",
+          "passed": true,
+          "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+          "actual": {
+            "locale": "zh-CN",
+            "levels": [
+              {
+                "level": 1,
+                "viewport": [
+                  360,
+                  780
+                ],
+                "scroll": [
+                  360,
+                  780
+                ],
+                "current": [
+                  338,
+                  155.46875
+                ],
+                "target": [
+                  265.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 2,
+                "viewport": [
+                  360,
+                  780
+                ],
+                "scroll": [
+                  360,
+                  780
+                ],
+                "current": [
+                  338,
+                  192
+                ],
+                "target": [
+                  265.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 3,
+                "viewport": [
+                  360,
+                  780
+                ],
+                "scroll": [
+                  360,
+                  780
+                ],
+                "current": [
+                  338,
+                  140.59375
+                ],
+                "target": [
+                  265.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": false
+              }
+            ],
+            "languageLabels": {
+              "before": [
+                "怎么玩",
+                "目标 0/8 条件 ›",
+                "行动回放 ›",
+                "↺ 重来",
+                "↶ 撤销",
+                "1 影子",
+                "2 线缆",
+                "3 延迟"
+              ],
+              "after": [
+                "How to play",
+                "Target 0/8 Goals ›",
+                "Move replay ›",
+                "↺ Restart",
+                "↶ Undo",
+                "1 Shadow",
+                "2 Cable",
+                "3 Delay"
+              ]
+            }
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              360,
+              780
+            ],
+            "locale": "zh-CN",
+            "actions": "All levels first move; target/history/help; language toggle",
+            "input": "touch"
+          }
+        },
+        {
+          "name": "360×780 en-US responsive actual UI",
+          "passed": true,
+          "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+          "actual": {
+            "locale": "en-US",
+            "levels": [
+              {
+                "level": 1,
+                "viewport": [
+                  360,
+                  780
+                ],
+                "scroll": [
+                  360,
+                  780
+                ],
+                "current": [
+                  338,
+                  155.46875
+                ],
+                "target": [
+                  265.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 2,
+                "viewport": [
+                  360,
+                  780
+                ],
+                "scroll": [
+                  360,
+                  780
+                ],
+                "current": [
+                  338,
+                  192
+                ],
+                "target": [
+                  265.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 3,
+                "viewport": [
+                  360,
+                  780
+                ],
+                "scroll": [
+                  360,
+                  780
+                ],
+                "current": [
+                  338,
+                  140.59375
+                ],
+                "target": [
+                  265.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": false
+              }
+            ],
+            "languageLabels": {
+              "before": [
+                "How to play",
+                "Target 0/8 Goals ›",
+                "Move replay ›",
+                "↺ Restart",
+                "↶ Undo",
+                "1 Shadow",
+                "2 Cable",
+                "3 Delay"
+              ],
+              "after": [
+                "怎么玩",
+                "目标 0/8 条件 ›",
+                "行动回放 ›",
+                "↺ 重来",
+                "↶ 撤销",
+                "1 影子",
+                "2 线缆",
+                "3 延迟"
+              ]
+            }
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              360,
+              780
+            ],
+            "locale": "en-US",
+            "actions": "All levels first move; target/history/help; language toggle",
+            "input": "touch"
+          }
+        },
+        {
+          "name": "390×844 zh-CN responsive actual UI",
+          "passed": true,
+          "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+          "actual": {
+            "locale": "zh-CN",
+            "levels": [
+              {
+                "level": 1,
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  390,
+                  844
+                ],
+                "current": [
+                  368,
+                  169.265625
+                ],
+                "target": [
+                  289.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 2,
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  390,
+                  844
+                ],
+                "current": [
+                  368,
+                  192
+                ],
+                "target": [
+                  289.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 3,
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  390,
+                  844
+                ],
+                "current": [
+                  368,
+                  153.078125
+                ],
+                "target": [
+                  289.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": false
+              }
+            ],
+            "languageLabels": {
+              "before": [
+                "怎么玩",
+                "目标 0/8 条件 ›",
+                "行动回放 ›",
+                "↺ 重来",
+                "↶ 撤销",
+                "1 影子",
+                "2 线缆",
+                "3 延迟"
+              ],
+              "after": [
+                "How to play",
+                "Target 0/8 Goals ›",
+                "Move replay ›",
+                "↺ Restart",
+                "↶ Undo",
+                "1 Shadow",
+                "2 Cable",
+                "3 Delay"
+              ]
+            }
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              390,
+              844
+            ],
+            "locale": "zh-CN",
+            "actions": "All levels first move; target/history/help; language toggle",
+            "input": "touch"
+          }
+        },
+        {
+          "name": "390×844 en-US responsive actual UI",
+          "passed": true,
+          "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+          "actual": {
+            "locale": "en-US",
+            "levels": [
+              {
+                "level": 1,
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  390,
+                  844
+                ],
+                "current": [
+                  368,
+                  169.265625
+                ],
+                "target": [
+                  289.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 2,
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  390,
+                  844
+                ],
+                "current": [
+                  368,
+                  192
+                ],
+                "target": [
+                  289.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 3,
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  390,
+                  844
+                ],
+                "current": [
+                  368,
+                  153.078125
+                ],
+                "target": [
+                  289.59375,
+                  110
+                ],
+                "minControl": 44,
+                "terminal": false
+              }
+            ],
+            "languageLabels": {
+              "before": [
+                "How to play",
+                "Target 0/8 Goals ›",
+                "Move replay ›",
+                "↺ Restart",
+                "↶ Undo",
+                "1 Shadow",
+                "2 Cable",
+                "3 Delay"
+              ],
+              "after": [
+                "怎么玩",
+                "目标 0/8 条件 ›",
+                "行动回放 ›",
+                "↺ 重来",
+                "↶ 撤销",
+                "1 影子",
+                "2 线缆",
+                "3 延迟"
+              ]
+            }
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              390,
+              844
+            ],
+            "locale": "en-US",
+            "actions": "All levels first move; target/history/help; language toggle",
+            "input": "touch"
+          }
+        },
+        {
+          "name": "1024×768 zh-CN responsive actual UI",
+          "passed": true,
+          "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+          "actual": {
+            "locale": "zh-CN",
+            "levels": [
+              {
+                "level": 1,
+                "viewport": [
+                  1024,
+                  768
+                ],
+                "scroll": [
+                  1024,
+                  768
+                ],
+                "current": [
+                  607.25,
+                  279.328125
+                ],
+                "target": [
+                  319.625,
+                  147.015625
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 2,
+                "viewport": [
+                  1024,
+                  768
+                ],
+                "scroll": [
+                  1024,
+                  768
+                ],
+                "current": [
+                  607.25,
+                  347.34375
+                ],
+                "target": [
+                  319.625,
+                  182.8125
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 3,
+                "viewport": [
+                  1024,
+                  768
+                ],
+                "scroll": [
+                  1024,
+                  768
+                ],
+                "current": [
+                  607.25,
+                  252.609375
+                ],
+                "target": [
+                  319.625,
+                  132.953125
+                ],
+                "minControl": 44,
+                "terminal": false
+              }
+            ],
+            "languageLabels": {
+              "before": [
+                "怎么玩",
+                "目标 0/8 条件 ›",
+                "行动回放 ›",
+                "↺ 重来",
+                "↶ 撤销",
+                "1 影子",
+                "2 线缆",
+                "3 延迟"
+              ],
+              "after": [
+                "How to play",
+                "Target 0/8 Goals ›",
+                "Move replay ›",
+                "↺ Restart",
+                "↶ Undo",
+                "1 Shadow",
+                "2 Cable",
+                "3 Delay"
+              ]
+            }
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              1024,
+              768
+            ],
+            "locale": "zh-CN",
+            "actions": "All levels first move; target/history/help; language toggle",
+            "input": "touch"
+          }
+        },
+        {
+          "name": "1024×768 en-US responsive actual UI",
+          "passed": true,
+          "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+          "actual": {
+            "locale": "en-US",
+            "levels": [
+              {
+                "level": 1,
+                "viewport": [
+                  1024,
+                  768
+                ],
+                "scroll": [
+                  1024,
+                  768
+                ],
+                "current": [
+                  607.25,
+                  279.328125
+                ],
+                "target": [
+                  319.625,
+                  147.015625
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 2,
+                "viewport": [
+                  1024,
+                  768
+                ],
+                "scroll": [
+                  1024,
+                  768
+                ],
+                "current": [
+                  607.25,
+                  347.34375
+                ],
+                "target": [
+                  319.625,
+                  182.8125
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 3,
+                "viewport": [
+                  1024,
+                  768
+                ],
+                "scroll": [
+                  1024,
+                  768
+                ],
+                "current": [
+                  607.25,
+                  252.609375
+                ],
+                "target": [
+                  319.625,
+                  132.953125
+                ],
+                "minControl": 44,
+                "terminal": false
+              }
+            ],
+            "languageLabels": {
+              "before": [
+                "How to play",
+                "Target 0/8 Goals ›",
+                "Move replay ›",
+                "↺ Restart",
+                "↶ Undo",
+                "1 Shadow",
+                "2 Cable",
+                "3 Delay"
+              ],
+              "after": [
+                "怎么玩",
+                "目标 0/8 条件 ›",
+                "行动回放 ›",
+                "↺ 重来",
+                "↶ 撤销",
+                "1 影子",
+                "2 线缆",
+                "3 延迟"
+              ]
+            }
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              1024,
+              768
+            ],
+            "locale": "en-US",
+            "actions": "All levels first move; target/history/help; language toggle",
+            "input": "touch"
+          }
+        },
+        {
+          "name": "1180×820 zh-CN responsive actual UI",
+          "passed": true,
+          "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+          "actual": {
+            "locale": "zh-CN",
+            "levels": [
+              {
+                "level": 1,
+                "viewport": [
+                  1180,
+                  820
+                ],
+                "scroll": [
+                  1180,
+                  820
+                ],
+                "current": [
+                  702.953125,
+                  323.34375
+                ],
+                "target": [
+                  371.921875,
+                  171.078125
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 2,
+                "viewport": [
+                  1180,
+                  820
+                ],
+                "scroll": [
+                  1180,
+                  820
+                ],
+                "current": [
+                  702.953125,
+                  402.078125
+                ],
+                "target": [
+                  371.921875,
+                  195
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 3,
+                "viewport": [
+                  1180,
+                  820
+                ],
+                "scroll": [
+                  1180,
+                  820
+                ],
+                "current": [
+                  702.953125,
+                  292.421875
+                ],
+                "target": [
+                  371.921875,
+                  154.71875
+                ],
+                "minControl": 44,
+                "terminal": false
+              }
+            ],
+            "languageLabels": {
+              "before": [
+                "怎么玩",
+                "目标 0/8 条件 ›",
+                "行动回放 ›",
+                "↺ 重来",
+                "↶ 撤销",
+                "1 影子",
+                "2 线缆",
+                "3 延迟"
+              ],
+              "after": [
+                "How to play",
+                "Target 0/8 Goals ›",
+                "Move replay ›",
+                "↺ Restart",
+                "↶ Undo",
+                "1 Shadow",
+                "2 Cable",
+                "3 Delay"
+              ]
+            }
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              1180,
+              820
+            ],
+            "locale": "zh-CN",
+            "actions": "All levels first move; target/history/help; language toggle",
+            "input": "touch"
+          }
+        },
+        {
+          "name": "1180×820 en-US responsive actual UI",
+          "passed": true,
+          "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+          "actual": {
+            "locale": "en-US",
+            "levels": [
+              {
+                "level": 1,
+                "viewport": [
+                  1180,
+                  820
+                ],
+                "scroll": [
+                  1180,
+                  820
+                ],
+                "current": [
+                  702.953125,
+                  323.34375
+                ],
+                "target": [
+                  371.921875,
+                  171.078125
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 2,
+                "viewport": [
+                  1180,
+                  820
+                ],
+                "scroll": [
+                  1180,
+                  820
+                ],
+                "current": [
+                  702.953125,
+                  402.078125
+                ],
+                "target": [
+                  371.921875,
+                  195
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 3,
+                "viewport": [
+                  1180,
+                  820
+                ],
+                "scroll": [
+                  1180,
+                  820
+                ],
+                "current": [
+                  702.953125,
+                  292.421875
+                ],
+                "target": [
+                  371.921875,
+                  154.71875
+                ],
+                "minControl": 44,
+                "terminal": false
+              }
+            ],
+            "languageLabels": {
+              "before": [
+                "How to play",
+                "Target 0/8 Goals ›",
+                "Move replay ›",
+                "↺ Restart",
+                "↶ Undo",
+                "1 Shadow",
+                "2 Cable",
+                "3 Delay"
+              ],
+              "after": [
+                "怎么玩",
+                "目标 0/8 条件 ›",
+                "行动回放 ›",
+                "↺ 重来",
+                "↶ 撤销",
+                "1 影子",
+                "2 线缆",
+                "3 延迟"
+              ]
+            }
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              1180,
+              820
+            ],
+            "locale": "en-US",
+            "actions": "All levels first move; target/history/help; language toggle",
+            "input": "touch"
+          }
+        },
+        {
+          "name": "1280×860 zh-CN responsive actual UI",
+          "passed": true,
+          "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+          "actual": {
+            "locale": "zh-CN",
+            "levels": [
+              {
+                "level": 1,
+                "viewport": [
+                  1280,
+                  860
+                ],
+                "scroll": [
+                  1280,
+                  860
+                ],
+                "current": [
+                  760.484375,
+                  349.8125
+                ],
+                "target": [
+                  403.390625,
+                  185.546875
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 2,
+                "viewport": [
+                  1280,
+                  860
+                ],
+                "scroll": [
+                  1280,
+                  860
+                ],
+                "current": [
+                  760.484375,
+                  434.984375
+                ],
+                "target": [
+                  403.390625,
+                  230.734375
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 3,
+                "viewport": [
+                  1280,
+                  860
+                ],
+                "scroll": [
+                  1280,
+                  860
+                ],
+                "current": [
+                  760.484375,
+                  316.359375
+                ],
+                "target": [
+                  403.390625,
+                  167.796875
+                ],
+                "minControl": 44,
+                "terminal": false
+              }
+            ],
+            "languageLabels": {
+              "before": [
+                "怎么玩",
+                "目标 0/8 条件 ›",
+                "行动回放 ›",
+                "↺ 重来",
+                "↶ 撤销",
+                "1 影子",
+                "2 线缆",
+                "3 延迟"
+              ],
+              "after": [
+                "How to play",
+                "Target 0/8 Goals ›",
+                "Move replay ›",
+                "↺ Restart",
+                "↶ Undo",
+                "1 Shadow",
+                "2 Cable",
+                "3 Delay"
+              ]
+            }
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              1280,
+              860
+            ],
+            "locale": "zh-CN",
+            "actions": "All levels first move; target/history/help; language toggle",
+            "input": "keyboard"
+          }
+        },
+        {
+          "name": "1280×860 en-US responsive actual UI",
+          "passed": true,
+          "expected": "all three current/target boards and controls in viewport, 44 CSS px, bilingual panels preserve state",
+          "actual": {
+            "locale": "en-US",
+            "levels": [
+              {
+                "level": 1,
+                "viewport": [
+                  1280,
+                  860
+                ],
+                "scroll": [
+                  1280,
+                  860
+                ],
+                "current": [
+                  760.484375,
+                  349.8125
+                ],
+                "target": [
+                  403.390625,
+                  185.546875
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 2,
+                "viewport": [
+                  1280,
+                  860
+                ],
+                "scroll": [
+                  1280,
+                  860
+                ],
+                "current": [
+                  760.484375,
+                  434.984375
+                ],
+                "target": [
+                  403.390625,
+                  230.734375
+                ],
+                "minControl": 44,
+                "terminal": false
+              },
+              {
+                "level": 3,
+                "viewport": [
+                  1280,
+                  860
+                ],
+                "scroll": [
+                  1280,
+                  860
+                ],
+                "current": [
+                  760.484375,
+                  316.359375
+                ],
+                "target": [
+                  403.390625,
+                  167.796875
+                ],
+                "minControl": 44,
+                "terminal": false
+              }
+            ],
+            "languageLabels": {
+              "before": [
+                "How to play",
+                "Target 0/8 Goals ›",
+                "Move replay ›",
+                "↺ Restart",
+                "↶ Undo",
+                "1 Shadow",
+                "2 Cable",
+                "3 Delay"
+              ],
+              "after": [
+                "怎么玩",
+                "目标 0/8 条件 ›",
+                "行动回放 ›",
+                "↺ 重来",
+                "↶ 撤销",
+                "1 影子",
+                "2 线缆",
+                "3 延迟"
+              ]
+            }
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              1280,
+              860
+            ],
+            "locale": "en-US",
+            "actions": "All levels first move; target/history/help; language toggle",
+            "input": "keyboard"
+          }
+        }
+      ],
+      "environment": {
+        "browser": "Chromium",
+        "version": "158.0.8127.0",
+        "offline": true,
+        "seed": 12345
+      }
+    },
+    {
+      "id": "R10",
+      "name": "Equivalent original presentation and nonblocking reduced motion",
+      "passed": true,
+      "checks": [
+        {
+          "name": "Reduced motion and fast consecutive real keyboard input",
+          "passed": true,
+          "expected": "settled state immediate (motion cannot change logical outcome)",
+          "actual": {
+            "turn": 2,
+            "reducedMotion": true
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              390,
+              844
+            ],
+            "locale": "en-US",
+            "actions": "L3 RRR; reduced-motion context; undo"
+          }
+        },
+        {
+          "name": "Back-to-back real keyboard input, no dropped or delayed logical action",
+          "passed": true,
+          "expected": "all legal inputs commit while visual feedback settles",
+          "actual": {
+            "turn": 3,
+            "rapid": true
+          },
+          "repro": {
+            "entry": "reset-on-tab-mutant.html",
+            "viewport": [
+              1280,
+              720
+            ],
+            "locale": "en-US",
+            "actions": "L3 RRR via real keyboard without artificial waits; idle"
+          }
+        }
+      ],
+      "manualReviewRequired": true,
+      "environment": {
+        "browser": "Chromium",
+        "version": "158.0.8127.0",
+        "offline": true,
+        "seed": 12345
+      }
+    }
+  ]
+}
