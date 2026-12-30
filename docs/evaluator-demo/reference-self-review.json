@@ -1,0 +1,17 @@
+{
+  "reviewer": "Reference development QA (demonstration only; not buyer acceptance)",
+  "criteria": {
+    "R01": {
+      "fraction": 1,
+      "notes": "Inspected the original reference source, fixed level data and generic transition/objective implementation. V18 reference source and HTML unchanged in V19; V18 offline browser logs and V19 reference tests provide behavior evidence. This is self-review, not an independent authorship or adversarial-security audit."
+    },
+    "R10": {
+      "fraction": 1,
+      "notes": "Developer inspected actual V18 360×780 portrait, 844×390 landscape, and 1280×720 desktop screenshots, including cable-powered clear terminal; current stage/secondary target, actor/plate legend, gate/plate cues and actual tether stay visible. V19 does not alter the graphics. No physical phone, independent player or buyer aesthetic review claimed."
+    },
+    "R11": {
+      "fraction": 1,
+      "notes": "Repository supplies build/run instructions, fixed starter data and original Apache-2.0 assets, independent reference tests, actual logs and screenshots; isolated starter excludes evaluator and answer trajectories. This review demonstrates the scoring flow only; buyer must independently review the actual locked candidate."
+    }
+  }
+}
