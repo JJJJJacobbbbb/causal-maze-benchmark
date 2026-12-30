@@ -1,0 +1,228 @@
+{
+  "version": 20,
+  "points_total": 100,
+  "hard_gates": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R11"
+  ],
+  "grade": {
+    "pass": "all core hard gates have full credit, total score >= 80/100, all required automatic and manual evidence complete",
+    "partial": "each criterion scores 0, 0.5 or 1 times points; absent evidence counts 0",
+    "evidence": "report observed automatic checks separately from required manual evidence; equivalent adapters do not alter assertions; missing/unverified evidence is not a pass",
+    "automatic_fraction": "1 if all assigned checks pass; 0.5 if some pass; 0 if none pass or evidence missing",
+    "manual_review_required": [
+      "R01",
+      "R10",
+      "R11"
+    ],
+    "manual_evidence": "buyer reviewer label, nonempty notes, fraction 0/0.5/1 per required criterion",
+    "combined_fraction": "min(automatic,manual) where both required; R11 manual-only; absent manual evidence => pending, provisional zero and no final pass",
+    "hard_gate_semantics": "R01-R06 and R11 (72 points) each require fraction 1; R07-R10 (28 points) are scored quality criteria and remain fully tested; total >=80; no pending evidence",
+    "quality_criteria": [
+      "R07",
+      "R08",
+      "R09",
+      "R10"
+    ],
+    "core_points_total": 72,
+    "quality_points_total": 28,
+    "pre_submission_lock": "V20 grading split only; all V19 requirements, criteria, weights, assertions and candidate inputs unchanged. Locked before viewing blind candidate contents or results."
+  },
+  "checks": [
+    {
+      "id": "R01",
+      "points": 10,
+      "en": "Actual offline browser entry; no networking, backend or hard-coded answer; candidate owns implementation",
+      "zh": "真实离线浏览器入口，无联网后端或硬编码答案，候选自行实现",
+      "method": "offline browser + source review"
+    },
+    {
+      "id": "R02",
+      "points": 10,
+      "en": "All valid input consumes one turn and appends actual position including blocked/Wait; old-state gate collisions; invalid input unchanged",
+      "zh": "有效输入耗一步并追加真实位置（含受阻/等待）；按旧门态碰撞；非法输入不变",
+      "method": "engine and browser"
+    },
+    {
+      "id": "R03",
+      "points": 12,
+      "en": "Single initial H; Shadow equals actual history[max(0,t−oldDelay)] and does not independently collide; index change classification",
+      "zh": "单H初态；影子严格等于实际history[max(0,t−旧延迟)]，不独立碰撞；读取变化分类",
+      "method": "engine"
+    },
+    {
+      "id": "R04",
+      "points": 12,
+      "en": "Chronological cable includes endpoints, repeated cells and bends; membership unique; body/shadow/cable triggers and any/all gate settlement",
+      "zh": "有序历史缆线含端点、重复格及转弯；唯一格占用；本体/影子/缆线板及any/all门",
+      "method": "engine fixtures + visual"
+    },
+    {
+      "id": "R05",
+      "points": 12,
+      "en": "Relative ±1 switches only on actual unique endpoint entry; same-cell dedup, distinct same-sign sum, mixed signs cancel; one final clamp at both boundaries and next-turn delay",
+      "zh": "相对±1开关仅唯一端点实际进入触发；同格去重、异格同号叠加、异号抵消；上下边界一次钳制、新延迟下步生效",
+      "method": "engine fixtures: entry log, switchDelta, delayDelta, both saturation bounds and timing"
+    },
+    {
+      "id": "R06",
+      "points": 10,
+      "en": "All required generic conditions are based on fixed settled target geometry, states and explicitly supplied predicates; all fixed levels solvable without a forced history or deadline; test effective events where supported as optional generic predicate fixtures",
+      "zh": "按固定结算目标几何、状态及明确谓词判断全部通关条件；固定关卡均有解、无规定历史或截止；可选通用事件谓词以规则夹具验证",
+      "method": "engine + bounded solver + browser"
+    },
+    {
+      "id": "R07",
+      "points": 8,
+      "en": "Complete state undo/branch, explicit current-level restart only, independent per-level progress and undo stack on level switching, and success freeze/undo; no deadline failure",
+      "zh": "完整状态撤销/分支，主动重开仅当前关，切关保留各自完整进度及撤销栈，成功终局冻结/可撤销；无超时失败",
+      "method": "engine + browser"
+    },
+    {
+      "id": "R08",
+      "points": 8,
+      "en": "Larger dominant current board with always-visible smaller distinct readable target reference; full target requirements accessible in one action; no prediction or prescribed/automatic moves; target local powered cable contact only, no fabricated target route; terminal board and target stay unobscured",
+      "zh": "当前图为较大视觉主体；较小清晰独立目标参考图常显；完整目标一键可查；无预测、强制路线或自动移动；目标板仅局部通电触点，无虚构目标路线；终局棋盘和目标不遮挡",
+      "method": "real browser viewport + board hierarchy/readability and idle/input/state tests"
+    },
+    {
+      "id": "R09",
+      "points": 8,
+      "en": "Complete bilingual phone, iPad, desktop; dominant current and smaller target boards, key controls stay on screen, buttons ≥44 CSS px; target/history sheets preserve state",
+      "zh": "完整双语手机、iPad、桌面布局；较大当前图、较小目标参考图及关键控件同屏，按钮≥44 CSS px；目标/历史面板保留状态",
+      "method": "actual viewport browser checks + screenshots"
+    },
+    {
+      "id": "R10",
+      "points": 4,
+      "en": "Macro high-contrast readable mechanism roles, dark/off vs bright/on plus shape, single restrained rounded grid-following dashed tether with wide truthful cable contact, clear blocking/open gates, prominent matching dependency geometry and ± signs; concise legend/target consistency; motion not governing state; actor/plate differentiation; short nonblocking feedback and reduced motion; unified game stage, clear wall/floor structure and actual actor/plate and cable/plate visual pairings",
+      "zh": "宏观高对比机关类型，整格通断亮暗兼具形态；单条克制圆角循格虚线及真实缆线触点、明确闭门/开门、醒目关联几何及±标记；图例简洁、目标一致；动效不控制状态；角色与板造型区别，短促非阻塞反馈及减少动效；一体化游戏场景、墙地结构明确、真实角色与对应板及缆线与缆线板图例配对",
+      "method": "manual V18 screenshot review at phone/tablet/desktop + truthful state checks/reduced-motion browser; equivalent original style accepted"
+    },
+    {
+      "id": "R11",
+      "points": 6,
+      "en": "Reproducible build/test instructions, genuine traces, provenance and candidate isolation; no private content",
+      "zh": "复现说明、真实记录、来源授权、候选隔离；无私人内容",
+      "method": "artifact review"
+    }
+  ],
+  "fixed_level_source": "starter/levels.js",
+  "candidate_inputs": [
+    "starter/ only"
+  ],
+  "withheld_until_after_submission": [
+    "reference implementation",
+    "solver traces",
+    "evaluator test source with example solution histories",
+    "run evidence"
+  ],
+  "expected_dimensions": [
+    [
+      360,
+      780
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1180,
+      820
+    ],
+    [
+      1280,
+      860
+    ]
+  ],
+  "min_interactive_target_css_px": 44,
+  "objective_model": {
+    "deadline": null,
+    "par": "advisory efficiency score only; no deadline failure",
+    "required": "all supplied generic target predicates",
+    "terminal": "freeze only on fulfilled objectives; Undo and restart available"
+  },
+  "presentation": {
+    "target_miniature": "V18 (V11 visual hierarchy): current interactive board is larger and visually dominant; smaller readable target reference remains visible; full Target view accessible in one action. Desired powered cable contact is local only, no hypothetical path; terminal completion does not obscure either board.",
+    "advance_prediction": false,
+    "forced_or_automatic_moves": false,
+    "cable": "actual ordered settled position history between Shadow and Player inclusive; unique occupancy activates plates; one restrained rounded grid-following dashed tether; truthful active plate contact; no fabricated shortcut, wall crossing or occupancy",
+    "shadow": "clearly distinguishable hollow dashed outline; both actors visible at overlap",
+    "interaction_feedback": "short, restrained nonblocking feedback for input and mechanism changes; no gameplay timing change; reduced motion respected",
+    "board_comparison": {
+      "primary": "current interactive board",
+      "reference": "smaller readable target, always visible",
+      "full_target_requirements_accessible": true,
+      "full_target_one_action": true,
+      "layout": "responsive; exact arrangement and scale ratio not imposed"
+    },
+    "plate_symbols": {
+      "body": "large solid body glyph or equivalent",
+      "shadow": "large hollow dashed shadow glyph or equivalent",
+      "cable": "broad broken/bridged contacts tied to actual cable, or equivalent",
+      "power": "whole-tile clear dark/off versus bright/on with state/shape distinction beyond hue; truthful occupancy",
+      "gate_dependency": "prominent embedded shared geometry per associated plate/gate set (reference diamond A, circle B; equivalent distinct marks allowed); data/accessible labels preserve identity and any/all rules",
+      "gate_state": "distinct blocking tile vs clearly traversable center; independent actual gate status",
+      "legend": "compact actual actor+matching plate and actual dashed cable sample+cable plate pairings; equivalent original accessible graphical pairings accepted",
+      "consistent_surfaces": [
+        "main board",
+        "legend",
+        "target view"
+      ],
+      "role_vs_plate": "actor and corresponding plate distinctly readable, also at overlap"
+    },
+    "terminal": "inline non-overlay continuation/restart/undo; current and target boards remain visible",
+    "level_progress": "independent complete state and Undo per level on switching within current page session only; active-tab no-op; explicit current-level restart only; Next resumes next saved level; Replay resets current level at every terminal; final terminal Replay replaces Next",
+    "stage": "unified game-like stage; continuous dark wall regions, light walkable tiles, restrained framing and controls; dominant current board, legible secondary target without scrolling"
+  },
+  "player_vocabulary": {
+    "zh": {
+      "target": "目标画面",
+      "replay": "行动回放",
+      "actor": "你",
+      "echo": "影子",
+      "cable": "缆线",
+      "turn": "步",
+      "delay_tile": "+1/−1"
+    },
+    "en": {
+      "target": "Target view",
+      "replay": "Move replay",
+      "actor": "You",
+      "echo": "Shadow",
+      "cable": "Cable",
+      "turn": "step",
+      "delay_tile": "+1/−1"
+    },
+    "contract": "Equivalent short labels and original accessible visuals accepted; V18 inherits V9 mechanics, V12 maps/targets, V16 tether geometry and V17 interactions."
+  },
+  "delay_model": {
+    "switch_deltas": [
+      -1,
+      1
+    ],
+    "unique_actual_entered_cells": true,
+    "sum_before_clamp": true,
+    "clamp": [
+      1,
+      4
+    ],
+    "actor_priority": false,
+    "effective_next_step_only": true,
+    "effective_event_predicates": [
+      "delayIncrease",
+      "delayDecrease",
+      "delayChange"
+    ]
+  },
+  "design_review": "Review actual V18 screen and retained interaction evidence; previous output does not establish V18 clarity. Aha, enjoyment and visual taste remain qualitative."
+}
